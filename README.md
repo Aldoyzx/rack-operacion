@@ -68,6 +68,14 @@ python3 tools/csp.py index.html
 
 Si no, GitHub Pages bloquea el script y la página no arranca.
 
+## Paletizador (calculadora para celular)
+
+Página aparte en [`paletizador/`](paletizador/): https://aldoyzx.github.io/rack-operacion/paletizador/
+
+- **Calcular:** alto, ancho, largo, peso y cantidad; posiciones permitidas (como se midió, echada de costado, parada de punta); frágil; productos en varios bultos. Elige el tipo de armado (Máxima, Estándar, Parejo, Seguro) y la parihuela. Muestra unidades por parihuela, capas, parihuelas necesarias, alto, peso y la vista 3D.
+- **Por qué:** explicación del armado, patrón por capa, comparación por tipo de armado, por parihuela y por posición, y ajustes de parihuelas y rack solo para la sesión.
+- No guarda datos: funciona como calculadora. Estándar por defecto: Americana 220×120, Industrial 120×100, rack 238 × 120–125 × 130 cm.
+
 ## Dependencias
 
 Ninguna instalación. Carga desde CDN, solo cuando hace falta:
