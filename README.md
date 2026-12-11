@@ -72,9 +72,10 @@ Si no, GitHub Pages bloquea el script y la página no arranca.
 
 Página aparte en [`paletizador/`](paletizador/): https://aldoyzx.github.io/rack-operacion/paletizador/
 
-- **Calcular:** alto, ancho, largo, peso y cantidad; posiciones permitidas (como se midió, echada de costado, parada de punta); frágil; productos en varios bultos. Elige el tipo de armado (Máxima, Estándar, Parejo, Seguro) y la parihuela. Muestra unidades por parihuela, capas, parihuelas necesarias, alto, peso y la vista 3D.
-- **Por qué:** explicación del armado, patrón por capa, comparación por tipo de armado, por parihuela y por posición, y ajustes de parihuelas y rack solo para la sesión.
-- No guarda datos: funciona como calculadora. Estándar por defecto: Americana 220×120, Industrial 120×100, rack 238 × 120–125 × 130 cm.
+- **Calcular:** medidas, peso, cantidad y SKU; posiciones permitidas, frágil y productos en varios bultos. Cuatro tipos de armado (Máxima, Estándar, Parejo, Seguro), vista 3D y **editor manual** de capas, columnas y filas con botón para volver.
+- **Por qué:** veredicto y resumen de 8 datos, alertas de tamaño y peso con su norma (R.M. 375-2008-TR, ISO 8611, ISO 6780, EPAL/GMA), variables por etapa (ingreso, paletizado, rack, despacho) y **reporte** para copiar o descargar en CSV para Excel.
+- Control de rack: 238 × 120–125 × 130 cm y **800 kg brutos por parihuela sin travesaños**; personas necesarias por bulto y alerta de picking.
+- No guarda datos. Ficha técnica: [`paletizador/FICHA-TECNICA.md`](paletizador/FICHA-TECNICA.md). Código fuente en `paletizador/src/` y `build.sh`.
 
 ## Dependencias
 

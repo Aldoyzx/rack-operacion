@@ -4,189 +4,314 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#00474F">
+<meta name="theme-color" content="#1C2440">
 <title>Paletizador Estacional</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
-/* Calculadora de paletizado para celular: 1) Calcular (medidas, tipo de armado, resultado y 3D) · 2) Por qué (explicación logística) */
+/* Calculadora de paletizado para celular: 1) Calcular (medidas, armado, resultado y 3D) · 2) Por qué (resumen, validación logística y fuentes).
+   Estilo: fondo azul pálido, paneles esmerilados, botones píldora azul marino, selección con contorno azul y check. */
 :root{
-  --bg:#EEF3F1; --surface:#FFFFFF; --surface-2:#F2F6F4; --ink:#0E1B1A; --muted:#5A6B68; --line:#DCE5E1;
-  --accent:#00474F; --accent-2:#007A6E; --mint:#2BD68F; --on-accent:#FFFFFF;
-  --ok:#12805C; --warn:#A35E00; --bad:#C0262D;
-  --box-a:#F2A93B; --box-b:#2F8FD8; --box-c:#8E5BD9; --box-out:#E5484D; --wood:#7A4A22;
+  --bg:#E3EBF8; --bg-g1:#CBDFFB; --bg-g2:#DCE3F1;
+  --surface:rgba(255,255,255,.74); --surface-solid:#FFFFFF; --surface-2:#EEF3FB; --glass-line:rgba(255,255,255,.85);
+  --ink:#141B33; --muted:#59647F; --line:#D2DBEB;
+  --accent:#1C2440; --accent-2:#2E3F72; --on-accent:#FFFFFF;
+  --blue:#3B5EA8; --blue-soft:#DCE6F9; --blue-ink:#2C4C93; --side:#A0BEE6;
+  --res-1:#1C2440; --res-2:#2F437D; --on-res:#FFFFFF;
+  --ok:#17845F; --ok-soft:#DDF3EA; --warn:#A35E00; --warn-soft:#FDEFD6; --bad:#C0262D; --bad-soft:#FBE0E1;
+  --box-a:#F2A93B; --box-b:#3F86D8; --box-c:#8E5BD9; --box-out:#E5484D; --wood:#7A4A22;
   --cls-a:#D9480F; --cls-b:#0E7C66; --cls-c:#5E6B7A; --event:#6D3FD1;
-  --shadow:0 1px 2px rgba(14,27,26,.06),0 8px 24px rgba(14,27,26,.06);
-  --f:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; --fm:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  --shadow:0 1px 2px rgba(28,36,64,.05),0 10px 30px rgba(28,36,64,.08);
+  --f:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; --fm:'IBM Plex Mono',ui-monospace,Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#0A1413; --surface:#122120; --surface-2:#182B29; --ink:#E7F5F0; --muted:#97B0AA; --line:#24403C;
-  --accent:#2BD68F; --accent-2:#5FE3AC; --mint:#2BD68F; --on-accent:#06201B;
-  --ok:#5CD69A; --warn:#F0B44C; --bad:#FF6B6B;
-  --box-a:#F5B54A; --box-b:#4AA3E8; --box-c:#A57BEB; --box-out:#FF5C61; --wood:#8A5A2E;
+  --bg:#0C1222; --bg-g1:#16224A; --bg-g2:#0F1730;
+  --surface:rgba(25,34,62,.78); --surface-solid:#18213D; --surface-2:#1C2645; --glass-line:rgba(255,255,255,.06);
+  --ink:#E6ECFA; --muted:#9AA6C4; --line:#2B375C;
+  --accent:#C9D8F6; --accent-2:#A9C2F2; --on-accent:#0E1530;
+  --blue:#86A8EE; --blue-soft:#24335E; --blue-ink:#AFC6F5; --side:#3A5390;
+  --res-1:#22305C; --res-2:#34498A; --on-res:#FFFFFF;
+  --ok:#5CD69A; --ok-soft:#173A31; --warn:#F0B44C; --warn-soft:#3A2D14; --bad:#FF6B6B; --bad-soft:#3E1C22;
+  --box-a:#F5B54A; --box-b:#5A9CEB; --box-c:#A57BEB; --box-out:#FF5C61; --wood:#8A5A2E;
   --cls-a:#FF7A45; --cls-b:#3CC9A6; --cls-c:#94A3B8; --event:#B394F0;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.3); color-scheme:dark;
 }}
 :root[data-theme="dark"]{
-  --bg:#0A1413; --surface:#122120; --surface-2:#182B29; --ink:#E7F5F0; --muted:#97B0AA; --line:#24403C;
-  --accent:#2BD68F; --accent-2:#5FE3AC; --mint:#2BD68F; --on-accent:#06201B;
-  --ok:#5CD69A; --warn:#F0B44C; --bad:#FF6B6B;
-  --box-a:#F5B54A; --box-b:#4AA3E8; --box-c:#A57BEB; --box-out:#FF5C61; --wood:#8A5A2E;
+  --bg:#0C1222; --bg-g1:#16224A; --bg-g2:#0F1730;
+  --surface:rgba(25,34,62,.78); --surface-solid:#18213D; --surface-2:#1C2645; --glass-line:rgba(255,255,255,.06);
+  --ink:#E6ECFA; --muted:#9AA6C4; --line:#2B375C;
+  --accent:#C9D8F6; --accent-2:#A9C2F2; --on-accent:#0E1530;
+  --blue:#86A8EE; --blue-soft:#24335E; --blue-ink:#AFC6F5; --side:#3A5390;
+  --res-1:#22305C; --res-2:#34498A; --on-res:#FFFFFF;
+  --ok:#5CD69A; --ok-soft:#173A31; --warn:#F0B44C; --warn-soft:#3A2D14; --bad:#FF6B6B; --bad-soft:#3E1C22;
+  --box-a:#F5B54A; --box-b:#5A9CEB; --box-c:#A57BEB; --box-out:#FF5C61; --wood:#8A5A2E;
   --cls-a:#FF7A45; --cls-b:#3CC9A6; --cls-c:#94A3B8; --event:#B394F0;
-  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.3); color-scheme:dark;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;
+body{margin:0;color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;
+  background:var(--bg);background-image:radial-gradient(1100px 620px at 8% -8%,var(--bg-g1),transparent 70%),radial-gradient(900px 700px at 100% 18%,var(--bg-g2),transparent 70%);background-attachment:fixed;
   padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));padding-block:0 110px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}
-h2,h3{margin:0;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 50%,transparent);outline-offset:2px}
+h2,h3{margin:0;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+a{color:var(--blue-ink)}
 .mono{font-family:var(--fm);font-variant-numeric:tabular-nums}
 .wrap{max-width:1120px;margin:0 auto}
 
 /* Barra superior con las dos secciones */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding-block:10px;margin-inline:calc(-1 * max(14px,env(safe-area-inset-left,0px)));padding-inline:max(14px,env(safe-area-inset-left,0px))}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px;max-width:420px;margin:0 auto;box-shadow:var(--shadow)}
-.tabs button{border:0;background:transparent;border-radius:10px;min-height:44px;font-weight:700;font-size:15px;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;padding-block:10px;margin-inline:calc(-1 * max(14px,env(safe-area-inset-left,0px)));padding-inline:max(14px,env(safe-area-inset-left,0px));
+  background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--surface);border:1px solid var(--glass-line);border-radius:999px;padding:4px;max-width:420px;margin:0 auto;box-shadow:var(--shadow);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.tabs button{border:0;background:transparent;border-radius:999px;min-height:44px;font-weight:700;font-size:15px;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 .tabs button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
 .tabs .dot{width:8px;height:8px;border-radius:50%;background:var(--warn)}
 
 .grid{display:grid;gap:14px;margin-top:6px}
 @media (min-width:920px){ .grid.calc{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start} .grid.calc .col-r{position:sticky;top:76px} }
 .col{display:grid;gap:14px;min-width:0}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);min-width:0}
-.card-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
-.card-hd h2{font-size:17px}
+.card{background:var(--surface);border:1px solid var(--glass-line);border-radius:22px;padding:18px;box-shadow:var(--shadow);min-width:0;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.card-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.card-hd h2{font-size:17px;display:flex;align-items:center;gap:10px}
+.step{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;font-weight:800;flex-shrink:0}
+.eyebrow{display:block;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--blue-ink);margin-bottom:4px}
 .hint{color:var(--muted);font-size:13px}
-.lbl{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:5px}
+.lbl{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
 
 /* Entradas grandes y numéricas */
 .fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .fields.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}
 .fld{position:relative}
-.fld input{width:100%;min-height:54px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface-2);padding:18px 34px 6px 12px;font-family:var(--fm);font-size:19px;font-weight:600}
-.fld input:focus{outline:none;border-color:var(--accent);background:var(--surface);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.fld input{width:100%;min-height:56px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface-solid);padding:19px 34px 6px 13px;font-family:var(--fm);font-size:19px;font-weight:600}
+.fld input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 18%,transparent)}
 .fld input.bad{border-color:var(--bad)}
-.fld label{position:absolute;left:12px;top:6px;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.01em;pointer-events:none}
-.fld span{position:absolute;right:10px;bottom:10px;font-size:12px;color:var(--muted);font-family:var(--fm);pointer-events:none}
+.fld label{position:absolute;left:13px;right:8px;top:7px;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fld span{position:absolute;right:11px;bottom:11px;font-size:12px;color:var(--muted);font-family:var(--fm);pointer-events:none}
 .err{color:var(--bad);font-size:13px;margin-top:8px;min-height:0}
 
-/* Píldoras de opción */
-.pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.pill{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;min-height:48px;padding:6px 8px;font-weight:600;font-size:13px;line-height:1.2;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;text-align:center}
-.pill[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 12%,var(--surface));border-color:var(--accent);color:var(--accent)}
-.pill[aria-pressed="true"]::before{content:"✓";font-weight:800}
-.pill:disabled{opacity:.6;cursor:default}
-.sec{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
-.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer;font-weight:600}
-.sw input{appearance:none;-webkit-appearance:none;width:48px;height:28px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;flex-shrink:0;transition:background .15s;margin:0}
-.sw input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
-.sw input:checked{background:var(--accent)}
+/* Opciones: contorno azul + check al elegir */
+.pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pill{position:relative;border:1.5px solid var(--line);background:var(--surface-solid);border-radius:14px;min-height:52px;padding:8px 10px 8px 30px;font-weight:700;font-size:13px;line-height:1.2;cursor:pointer;display:flex;align-items:center;text-align:left}
+.pill::before{content:"";position:absolute;left:9px;top:50%;width:15px;height:15px;margin-top:-8px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface-solid)}
+.pill[aria-pressed="true"]{border-color:var(--blue);background:color-mix(in srgb,var(--blue-soft) 60%,var(--surface-solid));box-shadow:0 0 0 1px var(--blue) inset}
+.pill[aria-pressed="true"]::before{content:"✓";border-color:var(--blue);background:var(--blue);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;line-height:1}
+.pill:disabled{cursor:default;opacity:.85}
+.sec{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer;font-weight:700}
+.sw input{appearance:none;-webkit-appearance:none;width:50px;height:30px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;flex-shrink:0;transition:background .15s;margin:0}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+.sw input:checked{background:var(--blue)}
 .sw input:checked::after{transform:translateX(20px)}
-.sw small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.sw small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
 
 /* Bultos */
 .kit{display:grid;gap:8px;margin-top:10px}
-.kitrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) 40px;gap:6px;align-items:end;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
-.kitrow .nm{grid-column:1/6;font-weight:700;font-size:13px}
-.kitrow input{width:100%;min-height:42px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);padding:4px 6px;font-family:var(--fm);font-size:15px;text-align:center}
-.kitrow .k{font-size:10.5px;color:var(--muted);text-align:center;font-weight:600}
+.kitrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) 40px;gap:6px;align-items:end;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
+.kitrow .nm{grid-column:1/6;font-weight:800;font-size:13px}
+.kitrow input{width:100%;min-height:42px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface-solid);padding:4px 6px;font-family:var(--fm);font-size:15px;text-align:center}
+.kitrow .k{font-size:10.5px;color:var(--muted);text-align:center;font-weight:700}
 .kitrow .del{grid-column:6;grid-row:1/3;align-self:stretch}
 
-.btn{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;min-height:44px;padding:8px 14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn{border:1.5px solid var(--line);background:var(--surface-solid);border-radius:999px;min-height:44px;padding:8px 18px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .btn.ghost{background:transparent}
-.btn.sm{min-height:36px;padding:5px 11px;font-size:13px;border-radius:10px}
+.btn.sm{min-height:36px;padding:5px 14px;font-size:13px}
 .btn.danger{color:var(--bad)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 
 /* Tipo de armado */
 .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 @media (min-width:560px){ .modes{grid-template-columns:repeat(4,minmax(0,1fr))} }
-.mode{border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 12px;text-align:left;cursor:pointer;display:grid;gap:2px;min-height:72px}
-.mode b{font-size:14px}
+.mode{position:relative;border:1.5px solid var(--line);background:var(--surface-solid);border-radius:16px;padding:11px 12px;text-align:left;cursor:pointer;display:grid;gap:2px;min-height:76px}
+.mode b{font-size:14px;padding-right:22px}
 .mode .u{font-family:var(--fm);font-size:22px;font-weight:600;line-height:1.1}
 .mode .u small{font-size:12px;color:var(--muted);font-weight:500}
-.mode[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.mode[aria-checked="true"] .u small{color:inherit;opacity:.8}
+.mode[aria-checked="true"]{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset;background:color-mix(in srgb,var(--blue-soft) 60%,var(--surface-solid))}
+.mode[aria-checked="true"]::after{content:"✓";position:absolute;right:10px;top:10px;width:20px;height:20px;border-radius:50%;background:var(--blue);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
 .palsel{display:flex;gap:10px;align-items:center;margin-top:12px}
-.palsel select{flex:1;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface-2);padding:6px 12px;font-weight:600;min-width:0}
+.palsel select{flex:1;min-height:48px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface-solid);padding:6px 12px;font-weight:700;min-width:0}
+
+/* Editor manual del armado */
+.editbar{display:grid;gap:6px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.editbar .btn{width:100%}
+.card.edit{border:1.5px solid var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 14%,transparent),var(--shadow)}
+.card.edit .step{font-size:14px}
+.steppers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stp{background:var(--surface-solid);border:1px solid var(--line);border-radius:16px;padding:10px 8px;text-align:center;min-width:0}
+.stp .lbl{margin-bottom:6px;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.ctl{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;gap:4px}
+.ctl button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface-2);font-size:22px;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.ctl button.plus{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.ctl button:disabled{opacity:.35;cursor:default}
+.ctl b{font-family:var(--fm);font-size:26px;font-weight:600}
+.stp small{display:block;font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.25}
+@media (max-width:619px){
+  .steppers{grid-template-columns:1fr}
+  .stp{display:grid;grid-template-columns:minmax(0,1fr) 150px;grid-template-areas:"l c" "s c";align-items:center;text-align:left;padding:10px 12px;column-gap:10px}
+  .stp .lbl{grid-area:l;margin:0} .stp .ctl{grid-area:c} .stp small{grid-area:s;margin-top:2px}
+  .ctl{grid-template-columns:44px minmax(0,1fr) 44px} .ctl button{width:44px;height:44px} .ctl b{text-align:center}
+}
+td.up{color:var(--ok);font-weight:700} td.down{color:var(--bad);font-weight:700}
 
 /* Resultado */
-.res{background:linear-gradient(160deg,var(--accent),var(--accent-2));color:var(--on-accent);border:0}
+.res{background:linear-gradient(155deg,var(--res-1),var(--res-2));color:var(--on-res);border:0}
 .res .big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.res .big b{font-family:var(--fm);font-size:52px;font-weight:600;line-height:1}
-.res .big span{font-size:16px;font-weight:600;opacity:.9}
-.res .line{margin-top:10px;font-size:15px;font-weight:600}
-.res .sub{margin-top:4px;font-size:14px;opacity:.9}
-.res .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
-.res .facts div{background:color-mix(in srgb,#fff 14%,transparent);border-radius:12px;padding:8px 10px}
-.res .facts small{display:block;font-size:11.5px;opacity:.85;font-weight:600}
-.res .facts b{font-family:var(--fm);font-size:18px}
+.res .big b{font-family:var(--fm);font-size:54px;font-weight:600;line-height:1}
+.res .big span{font-size:16px;font-weight:700;opacity:.9}
+.res .line{margin-top:10px;font-size:15px;font-weight:700}
+.res .sub{margin-top:4px;font-size:14px;opacity:.85}
+.res .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+@media (min-width:560px){ .res .facts{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.res .copy{margin-top:12px;width:100%;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:inherit}
+.copytxt{width:100%;border:1.5px solid var(--line);border-radius:14px;background:var(--surface-solid);padding:10px;font-family:var(--fm);font-size:12.5px;line-height:1.45;resize:vertical}
+.res .facts div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px 10px;min-width:0}
+.res .facts small{display:block;font-size:10.5px;opacity:.8;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.res .facts b{font-family:var(--fm);font-size:17px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700;background:color-mix(in srgb,#fff 18%,transparent)}
-.chip.warn{background:#FFE7B8;color:#6B3E00} .chip.bad{background:#FFD6D6;color:#7A1015} .chip.ok{background:color-mix(in srgb,#fff 22%,transparent)}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.14)}
+.chip.warn{background:#FDEFD6;color:#6B3E00} .chip.bad{background:#FBE0E1;color:#7A1015} .chip.ok{background:rgba(255,255,255,.18)}
 .empty{padding:22px 10px;text-align:center;color:var(--muted)}
 .res .empty{color:inherit;opacity:.9}
 
 /* 3D */
-.three-wrap{position:relative;height:340px;border-radius:14px;overflow:hidden;background:var(--surface-2)}
+.three-wrap{position:relative;height:340px;border-radius:16px;overflow:hidden;background:var(--surface-2)}
 @media (min-width:920px){ .three-wrap{height:400px} }
 .three-wrap canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
 .three-off{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:100%;padding:16px;text-align:center}
 .three-fallback{display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);padding:20px;text-align:center}
 .three-wrap .tip{position:absolute;left:10px;bottom:8px;font-size:11px;color:var(--muted);font-family:var(--fm)}
 .zoom{position:absolute;right:8px;top:8px;display:grid;gap:6px}
-.zoom button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:20px;font-weight:700;cursor:pointer}
+.zoom button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface-solid);font-size:20px;font-weight:700;cursor:pointer}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin-top:10px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .kdot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .more{width:100%;margin-top:2px}
 
-/* Sección Por qué */
+/* Por qué · resumen de datos (sin gráficos) */
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:640px){ .kpis{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.kpi{position:relative;background:var(--surface-solid);border:1px solid var(--line);border-radius:16px;padding:11px 12px 10px;min-width:0;border-top:4px solid var(--line)}
+.kpi.ok{border-top-color:var(--ok)} .kpi.warn{border-top-color:var(--warn)} .kpi.bad{border-top-color:var(--bad)} .kpi.info{border-top-color:var(--blue)}
+.kpi small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.kpi b{display:block;font-family:var(--fm);font-size:21px;font-weight:600;line-height:1.2;margin-top:3px;overflow-wrap:anywhere}
+.kpi span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.verdict{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;margin-bottom:12px;font-weight:700}
+.verdict.ok{background:var(--ok-soft);color:var(--ok)} .verdict.warn{background:var(--warn-soft);color:var(--warn)} .verdict.bad{background:var(--bad-soft);color:var(--bad)}
+.verdict i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:currentColor;flex-shrink:0}
+.verdict i::after{color:var(--surface-solid);font-weight:800;font-size:15px}
+.verdict.ok i::after{content:"✓"} .verdict.warn i::after{content:"!"} .verdict.bad i::after{content:"✕"}
+.verdict span{color:var(--ink);font-weight:600}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.checks li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.checks li:last-child{border-bottom:0}
+.checks .st{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:800;color:#fff;margin-top:1px}
+.st.ok{background:var(--ok)} .st.warn{background:var(--warn)} .st.bad{background:var(--bad)} .st.info{background:var(--blue)}
+.st.ok::after{content:"✓"} .st.warn::after{content:"!"} .st.bad::after{content:"✕"} .st.info::after{content:"i"}
+.checks b{font-weight:800}
+.checks p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.src{border:0;cursor:pointer;font-family:inherit;display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--blue-soft);color:var(--blue-ink);white-space:nowrap;text-decoration:none}
+.stage{border:1px solid var(--line);border-radius:18px;background:var(--surface-solid);overflow:hidden}
+.stage + .stage{margin-top:10px}
+.stage > summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:800}
+.stage > summary::-webkit-details-marker{display:none}
+.stage > summary .cnt{margin-left:auto;display:flex;gap:4px}
+.stage > summary::after{content:"＋";color:var(--muted);font-weight:700}
+.stage[open] > summary::after{content:"－"}
+.stage .body{padding:0 14px 12px}
+.kv{width:100%;border-collapse:collapse;font-size:13.5px}
+.kv th{font-weight:600;color:var(--muted);text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);white-space:normal;font-size:13px;text-transform:none;letter-spacing:0}
+.kv{table-layout:fixed}
+.kv th{width:50%}
+.kv td{text-align:right;font-family:var(--fm);padding:7px 0;border-bottom:1px solid var(--line);white-space:normal;overflow-wrap:anywhere}
+.kv tr:last-child th,.kv tr:last-child td{border-bottom:0}
+.srcs{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14px}
+.copywrap{margin-top:14px}
+.stage .st{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font-size:12px;font-weight:800}
+.srcs li{border-radius:8px;padding:2px 4px}
+.srcs small{display:block;color:var(--muted);font-size:12.5px}
+
+/* Notas y tablas */
 .notes{display:grid;gap:8px}
-.note{border-left:4px solid var(--accent);background:var(--surface-2);padding:10px 12px;border-radius:0 12px 12px 0;font-size:14px}
-.note.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--surface))}
-.note.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--surface))}
-.note b{font-weight:700}
+.note{border-left:4px solid var(--blue);background:var(--surface-2);padding:10px 12px;border-radius:0 14px 14px 0;font-size:14px}
+.note.warn{border-color:var(--warn);background:var(--warn-soft)}
+.note.bad{border-color:var(--bad);background:var(--bad-soft)}
+.note b{font-weight:800}
 .tops{display:grid;grid-template-columns:1fr;gap:12px}
 @media (min-width:600px){ .tops{grid-template-columns:1fr 1fr} }
 .tops figure{margin:0}
 .tops figcaption{font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
 .tops svg{width:100%;height:auto;display:block}
-.tbl-wrap{overflow-x:auto;margin-inline:-4px}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
-th{text-align:left;font-size:12px;font-weight:700;color:var(--muted);padding:8px 6px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+th{text-align:left;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 6px;border-bottom:1.5px solid var(--line);white-space:nowrap}
 th.n{text-align:right}
 td{padding:9px 6px;white-space:nowrap;border-bottom:1px solid var(--line);vertical-align:middle}
 td.n,th.n{text-align:right;white-space:nowrap;font-family:var(--fm)}
-tr.sel td{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+tr.sel td{background:color-mix(in srgb,var(--blue) 10%,transparent)}
 tr.clk{cursor:pointer}
-.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--accent);color:var(--on-accent);white-space:nowrap}
+.tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--blue-soft);color:var(--blue-ink);white-space:nowrap}
 .tag.out{background:transparent;color:var(--muted);border:1px solid var(--line)}
-.tag.warn{background:#FFE7B8;color:#6B3E00} .tag.bad{background:var(--bad);color:#fff} .tag.ok{background:var(--ok);color:#fff} .tag.pend{background:transparent;color:var(--warn);border:1px solid var(--warn)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)} .tag.bad{background:var(--bad-soft);color:var(--bad)} .tag.ok{background:var(--ok-soft);color:var(--ok)} .tag.pend{background:transparent;color:var(--warn);border:1px solid var(--warn)}
 .rules{display:flex;flex-wrap:wrap;gap:6px}
-.rules i{font-style:normal;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
+.rules i{font-style:normal;font-size:12.5px;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
 details.cfg summary{cursor:pointer;font-weight:800;font-size:17px;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:32px}
 details.cfg summary::-webkit-details-marker{display:none}
 details.cfg summary::after{content:"＋";font-weight:700;color:var(--muted)}
 details.cfg[open] summary::after{content:"－"}
-.cfgt input{width:100%;min-width:58px;min-height:38px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface-2);padding:4px 6px;font-family:var(--fm);font-size:14px}
-.cfgt input[type=checkbox]{width:22px;min-width:22px;min-height:22px;accent-color:var(--accent)}
+.cfgt input{width:100%;min-width:58px;min-height:38px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface-solid);padding:4px 6px;font-family:var(--fm);font-size:14px}
+.cfgt input[type=checkbox]{width:22px;min-width:22px;min-height:22px;accent-color:var(--blue)}
 .cfgf{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.cfgf .fld label{position:static;display:block;white-space:normal;overflow:visible;text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:700;margin-bottom:5px}
+.cfgf .fld input{min-height:46px;padding:8px 10px;font-size:16px}
 
 /* Barra de resultado fija en celular */
-.sumbar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08);
+.sumbar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--glass-line);box-shadow:0 -6px 24px rgba(28,36,64,.1);
   padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:12px}
 .sumbar .s{flex:1;min-width:0;font-weight:700;font-size:14px;line-height:1.25}
-.sumbar .s b{font-family:var(--fm);font-size:20px;color:var(--accent)}
+.sumbar .s b{font-family:var(--fm);font-size:20px;color:var(--blue-ink)}
 .sumbar .s small{display:block;color:var(--muted);font-weight:500;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (min-width:920px){ .sumbar{display:none!important} body{padding-bottom:40px} }
-.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:40;max-width:90vw}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--accent);color:var(--on-accent);padding:10px 18px;border-radius:999px;font-size:14px;font-weight:700;z-index:40;max-width:90vw}
+/* ===== Celular angosto (≤ 420 px) ===== */
+#editCmp td,#editCmp th{padding:7px 4px}
+#editCmp td:first-child{white-space:normal;min-width:92px}
+@media (max-width:420px){
+  .card{padding:16px 14px;border-radius:20px}
+  .checks li{grid-template-columns:26px minmax(0,1fr);row-gap:6px}
+  .checks .src{grid-column:2;justify-self:start}
+  .kpi b{font-size:19px}
+  .res .big b{font-size:46px}
+  .sumbar .s{font-size:13px} .sumbar .s b{font-size:18px}
+}
+/* ===== Celular muy angosto (≤ 380 px) ===== */
+@media (max-width:380px){
+  body{font-size:14.5px}
+  .fields{gap:8px}
+  .fld input{padding:19px 28px 6px 10px;font-size:18px}
+  .fld label{left:10px}
+  .pills{grid-template-columns:1fr;gap:6px}
+  .pill{min-height:44px}
+  .palsel{flex-wrap:wrap;gap:6px}
+  .palsel .lbl{width:100%}
+  .palsel select{flex-basis:100%}
+  .modes .mode{min-height:68px;padding:10px}
+  .mode .u{font-size:20px}
+  .stp{grid-template-columns:minmax(0,1fr) 128px;padding:10px}
+  .stp .lbl{letter-spacing:.03em}
+  .ctl{grid-template-columns:40px minmax(0,1fr) 40px}
+  .ctl button{width:40px;height:40px}
+  .ctl b{font-size:22px}
+  .res .facts b{font-size:15px}
+  .kpi{padding:10px}
+  .kpi b{font-size:17px}
+  .kv{font-size:13px}
+  .card-hd h2{font-size:16px}
+  .tabs button{font-size:14px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -204,7 +329,7 @@ details.cfg[open] summary::after{content:"－"}
   <div class="grid calc">
     <div class="col">
       <div class="card">
-        <div class="card-hd"><h2>Medidas de la caja</h2><div class="row"><button class="btn sm ghost" type="button" id="btnSample">Ejemplo</button><button class="btn sm ghost danger" type="button" id="btnClear">Limpiar</button></div></div>
+        <div class="card-hd"><h2><span class="step">1</span>Medidas de la caja</h2><div class="row"><button class="btn sm ghost" type="button" id="btnSample">Ejemplo</button><button class="btn sm ghost danger" type="button" id="btnClear">Limpiar</button></div></div>
         <div class="fields">
           <div class="fld"><label for="iH">Alto</label><input id="iH" data-k="H" inputmode="decimal" autocomplete="off" placeholder="0"><span>cm</span></div>
           <div class="fld"><label for="iW">Ancho</label><input id="iW" data-k="W" inputmode="decimal" autocomplete="off" placeholder="0"><span>cm</span></div>
@@ -212,8 +337,9 @@ details.cfg[open] summary::after{content:"－"}
         </div>
         <div class="fields two">
           <div class="fld"><label for="iKg">Peso</label><input id="iKg" data-k="kg" inputmode="decimal" autocomplete="off" placeholder="0"><span>kg</span></div>
-          <div class="fld"><label for="iQty">Cantidad a guardar</label><input id="iQty" data-k="qty" inputmode="numeric" autocomplete="off" placeholder="0"><span id="qtyU">und</span></div>
+          <div class="fld"><label for="iQty">Cantidad</label><input id="iQty" data-k="qty" inputmode="numeric" autocomplete="off" placeholder="0"><span id="qtyU">und</span></div>
         </div>
+        <div class="fld" style="margin-top:10px"><label for="iSku">SKU / descripción (opcional)</label><input id="iSku" autocomplete="off" maxlength="60" placeholder="Ej. 440652 Clóset frijol" style="font-family:var(--f);font-size:16px"><span></span></div>
         <div class="err" id="err" role="alert"></div>
 
         <div class="sec">
@@ -244,16 +370,38 @@ details.cfg[open] summary::after{content:"－"}
       </div>
 
       <div class="card">
-        <div class="card-hd"><h2>Tipo de armado</h2><span class="hint" id="modeHint"></span></div>
+        <div class="card-hd"><h2><span class="step">2</span>Tipo de armado</h2><span class="hint" id="modeHint"></span></div>
         <div class="modes" id="modes" role="radiogroup" aria-label="Tipo de armado"></div>
         <div class="palsel"><label class="lbl" for="palSel" style="margin:0;white-space:nowrap">Parihuela</label><select id="palSel"></select></div>
+        <div class="editbar"><button class="btn" type="button" id="btnEdit">✎ Editar este armado a mano</button><span class="hint" id="editHint">Suma o quita capas, columnas y filas para probar tu propio criterio.</span></div>
+      </div>
+
+      <div class="card edit" id="editCard" hidden>
+        <span class="eyebrow">Paso opcional · editando</span>
+        <div class="card-hd"><h2><span class="step">✎</span>Editar armado</h2><button class="btn sm pri" type="button" id="btnBack">↩ Volver a <span id="backName"></span></button></div>
+        <div class="steppers">
+          <div class="stp"><span class="lbl">Capas</span><div class="ctl"><button type="button" data-st="layers" data-d="-1" aria-label="Quitar capa">−</button><b id="vLayers">0</b><button type="button" class="plus" data-st="layers" data-d="1" aria-label="Sumar capa">+</button></div><small id="sLayers"></small></div>
+          <div class="stp"><span class="lbl">Columnas</span><div class="ctl"><button type="button" data-st="cols" data-d="-1" aria-label="Quitar columna">−</button><b id="vCols">0</b><button type="button" class="plus" data-st="cols" data-d="1" aria-label="Sumar columna">+</button></div><small id="sCols"></small></div>
+          <div class="stp"><span class="lbl">Filas</span><div class="ctl"><button type="button" data-st="rows" data-d="-1" aria-label="Quitar fila">−</button><b id="vRows">0</b><button type="button" class="plus" data-st="rows" data-d="1" aria-label="Sumar fila">+</button></div><small id="sRows"></small></div>
+        </div>
+        <p class="hint" id="editNote" style="margin:8px 0 0"></p>
+        <div class="sec" style="margin-top:12px;padding-top:12px">
+          <span class="lbl">Posición de la caja</span>
+          <div class="pills" id="editOri" role="group" aria-label="Posición de la caja en el armado editado"></div>
+          <button class="btn sm" type="button" id="btnRot" style="margin-top:10px">⟳ Girar 90° en la capa</button>
+        </div>
+        <div class="sec" style="margin-top:12px;padding-top:12px">
+          <div class="tbl-wrap"><table id="editCmp"></table></div>
+          <ul class="checks" id="editAlerts" style="margin-top:6px"></ul>
+        </div>
       </div>
     </div>
 
     <div class="col col-r">
       <div class="card res" id="resCard" aria-live="polite"><div class="empty">Ingresa alto, ancho y largo para ver el resultado.</div></div>
+
       <div class="card">
-        <div class="card-hd"><h2>Vista 3D</h2><span class="hint" id="v3dCap"></span></div>
+        <div class="card-hd"><h2><span class="step">3</span>Vista 3D</h2><span class="hint" id="v3dCap"></span></div>
         <div class="three-wrap" id="threeWrap">
           <canvas id="c3d" hidden></canvas>
           <div class="three-off" id="v3dOff"><button class="btn pri" type="button" id="btn3D">Ver en 3D</button><span class="hint">Se descarga solo al usarla (≈0,6 MB).</span></div>
@@ -272,9 +420,12 @@ details.cfg[open] summary::after{content:"－"}
 <section id="s-info" role="tabpanel" aria-labelledby="tabInfo" hidden>
   <div class="grid">
     <div class="card" id="infoEmpty"><div class="empty">Primero ingresa las medidas en “Calcular”.</div></div>
+    <div class="card" id="cSum"><span class="eyebrow">Reporte rápido</span><div class="card-hd"><h2>Resumen del paletizado</h2><span class="hint" id="sumCap"></span></div><div id="verdict"></div><div class="kpis" id="kpis"></div></div>
+    <div class="card" id="cChecks"><span class="eyebrow">Validación</span><div class="card-hd"><h2>Alertas de tamaño y peso</h2><span class="hint">contra normas y estándares</span></div><ul class="checks" id="checks"></ul></div>
     <div class="card" id="cNotes"><div class="card-hd"><h2>Por qué se arma así</h2></div><div class="notes" id="notes"></div></div>
     <div class="card" id="cTops"><div class="card-hd"><h2>Patrón por capa</h2><span class="hint">vista desde arriba, cm</span></div><div class="tops" id="tops"></div>
       <div class="legend"><span><i style="background:var(--box-a)"></i>normal</span><span><i style="background:var(--box-b)"></i>girada 90°</span><span><i style="background:var(--box-c)"></i>parada o de costado</span><span><i style="background:var(--box-out)"></i>sobresale</span><span><i style="background:transparent;border:1.5px dashed var(--warn)"></i>límite de exceso</span></div></div>
+    <div class="card" id="cFlow"><span class="eyebrow">Del ingreso a la salida</span><div class="card-hd"><h2>Variables logísticas por etapa</h2><span class="hint">toca una etapa para abrirla</span></div><div id="flow"></div><div class="row" style="margin-top:12px"><button class="btn pri" type="button" id="repCopy">⧉ Copiar reporte</button><button class="btn" type="button" id="repCsv">⬇ Descargar para Excel</button></div></div>
     <div class="card" id="cModes"><div class="card-hd"><h2>Comparación por tipo de armado</h2></div><div class="tbl-wrap"><table id="tblModes"></table></div><div class="rules" id="rules" style="margin-top:12px"></div></div>
     <div class="card" id="cPal"><div class="card-hd"><h2>Comparación por parihuela</h2><span class="hint">toca una fila para usarla</span></div><div class="tbl-wrap"><table id="tblPallets"></table></div></div>
     <div class="card" id="cOri"><div class="card-hd"><h2 id="oriTitle">Posiciones de la caja</h2><span class="hint" id="orientCap"></span></div><div class="tbl-wrap"><table id="tblOrient"></table></div></div>
@@ -283,11 +434,14 @@ details.cfg[open] summary::after{content:"－"}
       <div class="tbl-wrap" style="margin-top:10px"><table class="cfgt" id="cfgPal"></table></div>
       <div class="cfgf" id="cfgSet"></div>
     </details>
+    <div class="card" id="cSrc"><span class="eyebrow">Respaldo</span><div class="card-hd"><h2>Fuentes y reglamentos</h2></div><ol class="srcs" id="srcs"></ol>
+      <p class="hint" style="margin:12px 0 0">Las capacidades de referencia son para parihuelas nuevas y en buen estado, con la carga repartida en toda la superficie. Si tu proveedor da otra capacidad, cámbiala en “Parihuelas y rack”.</p></div>
   </div>
 </section>
 </main>
 
 <div class="sumbar" id="sumbar" hidden><div class="s" id="sumTxt"></div><button class="btn sm pri" type="button" id="sumGo">Por qué</button></div>
+<div class="copywrap wrap"><div class="card" id="copyBox" hidden><div class="card-hd"><h2 id="copyTitle">Ficha para copiar</h2><button class="btn sm" type="button" id="copyClose">Cerrar</button></div><p class="hint" style="margin:0 0 8px">No se pudo copiar solo: mantén presionado el texto y elige “Copiar”.</p><textarea id="copyTxt" class="copytxt" readonly rows="10"></textarea></div></div>
 <div class="toast" id="toast" hidden></div>
 
 <script>
@@ -308,13 +462,42 @@ function toast(msg){ const t = $('toast'); t.textContent = msg; t.hidden = false
 /* Estándar del almacén (parihuelas en uso y hueco del rack). Solo vive en esta sesión. */
 const DEF_PALLETS = () => [
   { id:'am', name:'Americana', L:220, W:120, H:15, maxH:130, maxKg:1000, tare:10, extra:10, on:true },
-  { id:'in', name:'Industrial', L:120, W:100, H:15, maxH:130, maxKg:500, tare:1, extra:10, on:true },
+  { id:'in', name:'Industrial', L:120, W:100, H:15, maxH:130, maxKg:300, tare:1, extra:10, on:true },
   { id:'eu', name:'Europea', L:120, W:80, H:14.4, maxH:130, maxKg:1000, tare:25, extra:10, on:false }
 ];
-const DEF_SETTINGS = { allowExcess:1, safeH:130, safeKg:80, rackH:130, rackL:238, rackD:120, rackDMax:125, rackGap:5 };
+const DEF_SETTINGS = { allowExcess:1, safeH:130, safeKg:80, rackH:130, rackL:238, rackD:120, rackDMax:125, rackGap:5, rackKg:800, rackBars:0 };
 const S = { pallets:DEF_PALLETS(), settings:{ ...DEF_SETTINGS } };
-const UI = { mode:'std', viewSel:{}, pal:'auto', sec:'calc', kitView:'all' };
+/* Peso bruto máximo efectivo: el menor entre la parihuela y el límite en rack sin travesaños (la parihuela trabaja a flexión entre vigas). */
+const rackKgOn = () => !S.settings.rackBars && S.settings.rackKg > 0;
+const palKg = pal => rackKgOn() ? Math.min(pal.maxKg, S.settings.rackKg) : pal.maxKg;
 
+/* Valores de referencia para la validación logística (cada uno con su fuente en SOURCES). */
+const REFS = {
+  manual: { general:25, protegido:15, entrenado:40, lado:60 },                       // R.M. 375-2008-TR, anexo 1 (Perú)
+  pallets: [                                                                          // capacidad por medida (madera, carga repartida)
+    { name:'EUR / EPAL 1', L:120, W:80, swl:1500, uneven:1000, stack:5500, src:'epal1' },
+    { name:'EPAL 2 · ISO 1200×1000', L:120, W:100, swl:1250, stack:4250, src:'epal2' },
+    { name:'GMA 48×40 (1219×1016)', L:121.9, W:101.6, swl:900, swlMax:1270, stack:1100, src:'gma' }
+  ],
+  containers: [                                                                       // medidas interiores mínimas (cm)
+    { name:"Contenedor 20'", L:586.7, W:233, H:235, payload:28230 },
+    { name:"Contenedor 40' HC", L:1199.8, W:233, H:265.5, payload:0 }
+  ],
+  volumetric: { aereo:6000, terrestre:3000, maritimo:1000 },                          // cm³ por kg cobrable
+  stability: { frenado:0.8, lateral:0.5 },                                            // g que debe resistir la sujeción
+  label: { min:40, max:80 }                                                            // cm sobre la base de la parihuela
+};
+const SOURCES = {
+  rm375:  { t:'R.M. 375-2008-TR · Norma Básica de Ergonomía y de Procedimiento de Evaluación de Riesgo Disergonómico (Perú)', d:'Peso máximo de carga manual: 25 kg en general, 15 kg con mayor protección (mujeres, adolescentes), 40 kg entrenados y esporádico; reducir cargas de más de 60×60 cm.', u:'https://busquedas.elperuano.pe/dispositivo/NL/284764-3' },
+  epal1:  { t:'EPAL · Euro pallet EPAL 1 (1200×800): ficha técnica', d:'Carga de trabajo segura 1 500 kg; apilada en piso firme, la de abajo soporta máx. 5 500 kg.', u:'https://epal-pallets.org/eu-en/epal-euro-pallet-qr' },
+  epal2:  { t:'EPAL · EPAL 2 (1200×1000): ficha técnica', d:'Carga de trabajo segura 1 250 kg; apilada, la de abajo soporta máx. 4 250 kg.', u:'https://epal-pallets.org/eu-en/load-carriers/epal-2-pallet' },
+  gma:    { t:'Interlake Mecalux · Capacidad de la parihuela GMA 48×40', d:'Madera estándar: 900–1 270 kg en carga dinámica y 1 100–2 100 kg estática.', u:'https://www.interlakemecalux.com/blog/gma-pallet' },
+  iso6780:{ t:'ISO 6780:2003 · Parihuelas planas para manipulación intercontinental: medidas y tolerancias', d:'Define las seis medidas de parihuela reconocidas internacionalmente (vigente, revisada en 2020).', u:'https://www.iso.org/standard/30524.html' },
+  iso8611:{ t:'ISO 8611-1/-2/-3 · Parihuelas planas: ensayos, carga nominal y carga máxima de trabajo', d:'Carga nominal de parihuelas nuevas por ensayo (incluido en rack). Para la 220×120 sin travesaños se pide al proveedor ≥ 1 000 kg ensayada con la luz real del rack; operación hasta 800 kg brutos.', u:'https://committee.iso.org/standard/87544.html' },
+  interno:{ t:'Estándar interno del almacén', d:'Rack 238 × 120–125 × 130 cm, parihuelas en uso y umbrales de aprovechamiento (configurables en “Parihuelas y rack”).', u:'' }
+};
+const SRC_TAG = { rm375:'R.M. 375', epal1:'EPAL', epal2:'EPAL', gma:'GMA', iso6780:'ISO 6780', iso8611:'ISO 8611', dhlcont:'Contenedor', dhlvol:'Peso vol.', eumos:'EUMOS', gs1:'GS1', nimf15:'NIMF 15', rnv:'MTC', interno:'Interno' };
+const UI = { mode:'std', viewSel:{}, pal:'auto', sec:'calc', kitView:'all' };
 /* ================== MOTOR DE PALETIZADO ==================
    Milímetros enteros. Programación dinámica guillotina sobre "patrones normales"
    (posiciones alcanzables combinando largo y ancho de la caja) para la mejor capa. */
@@ -383,10 +566,10 @@ const STRAT_KEYS = ['max','std','struct','safe'];
 function stratLimits(pal, mode){
   mode = STRATS[mode] ? mode : UI.mode;
   const rH = S.settings.rackH;
-  if(mode==='safe') return { mode, hMax:Math.min(pal.maxH, rH, S.settings.safeH), kgMax:pal.maxKg*S.settings.safeKg/100, excess:false, natural:true, whole:true };
-  if(mode==='struct') return { mode, hMax:Math.min(pal.maxH, rH), kgMax:pal.maxKg, excess:false, natural:false, whole:true, struct:true };
-  if(mode==='std')  return { mode, hMax:Math.min(pal.maxH, rH), kgMax:pal.maxKg, excess:false, natural:false, whole:true };
-  return { mode, hMax:Math.min(pal.maxH, rH), kgMax:pal.maxKg, excess:!!S.settings.allowExcess && pal.extra>0, natural:false, whole:false };
+  if(mode==='safe') return { mode, hMax:Math.min(pal.maxH, rH, S.settings.safeH), kgMax:palKg(pal)*S.settings.safeKg/100, excess:false, natural:true, whole:true };
+  if(mode==='struct') return { mode, hMax:Math.min(pal.maxH, rH), kgMax:palKg(pal), excess:false, natural:false, whole:true, struct:true };
+  if(mode==='std')  return { mode, hMax:Math.min(pal.maxH, rH), kgMax:palKg(pal), excess:false, natural:false, whole:true };
+  return { mode, hMax:Math.min(pal.maxH, rH), kgMax:palKg(pal), excess:!!S.settings.allowExcess && pal.extra>0, natural:false, whole:false };
 }
 /* Capa par: girada 180° si el patrón mezcla orientaciones (trabado); igual si es en columna. */
 function centerRects(rects, pal){
@@ -585,7 +768,7 @@ function evaluate(p, pal, mode){
   let pm = evalCache.get(p.id); if(!pm){ pm = new Map(); evalCache.set(p.id, pm); }
   const c = pm.get(ck); if(c && c.sig===sig) return c.res;
   const loadMax = lim.hMax - pal.H, loadNom = pal.maxH - pal.H;
-  const hCut = lim.hMax < pal.maxH, kgCut = lim.kgMax < pal.maxKg, rackCut = hCut && lim.hMax >= S.settings.rackH - 1e-6;
+  const hCut = lim.hMax < pal.maxH, kgCut = lim.kgMax < palKg(pal), rackCut = hCut && lim.hMax >= S.settings.rackH - 1e-6;
   // Armado estricto (dentro de la parihuela) y, si se permite, con el exceso máximo configurado.
   const build = (o, X, Y) => {
     const pat = layerPattern(mm(X), mm(Y), mm(o.base[0]), mm(o.base[1]));
@@ -649,7 +832,7 @@ function chosen(p, an){
   return { ev, opt };
 }
 
-const LIMIT_TXT = { altura:'la altura máxima de la parihuela', peso:'el peso máximo de la parihuela', altura_seg:'el alto seguro del modo “Seguro”', altura_rack:'el alto máximo del rack', estructura:'el armado parejo (tope plano y columnas completas)', peso_seg:'el margen de peso del modo “Seguro”', apilamiento:'el máximo de cajas apiladas (frágil)', base:'la base: la caja no entra en la parihuela' };
+const LIMIT_TXT = { altura:'la altura máxima de la parihuela', peso:'el peso máximo permitido (parihuela o límite del rack sin travesaños)', altura_seg:'el alto seguro del modo “Seguro”', altura_rack:'el alto máximo del rack', estructura:'el armado parejo (tope plano y columnas completas)', peso_seg:'el margen de peso del modo “Seguro”', apilamiento:'el máximo de cajas apiladas (frágil)', base:'la base: la caja no entra en la parihuela' };
 const KIT_COLORS = ['--box-a','--box-b','--box-c','--cls-b','--event','--cls-a','--cls-c','--warn','--ok'];
 function excessTxt(o){ return `+${fmt(o.excess[0])} cm largo · +${fmt(o.excess[1])} cm ancho`; }
 function excessTag(o){ return o.usesExcess ? ` <span class="tag warn" title="La carga sobresale de la parihuela">⚠ +${fmt(o.excessMax)} cm</span>` : ''; }
@@ -804,10 +987,9 @@ function draw3D(data){
   resize3D(); cam();
 }
 
-
 /* ================== PRODUCTO (solo en memoria: es una calculadora) ================== */
 const MIN_DIM = 2;
-const EMPTY = () => ({ H:'', W:'', L:'', kg:'', qty:'', fragile:false, maxStack:'', allowW:true, allowL:true, kit:false, parts:[] });
+const EMPTY = () => ({ sku:'', H:'', W:'', L:'', kg:'', qty:'', fragile:false, maxStack:'', allowW:true, allowL:true, kit:false, parts:[] });
 let P = EMPTY();
 function product(){
   const qty = Math.round(num(P.qty, 0));
@@ -832,12 +1014,155 @@ function compute(){
   if(!ev) ev = an.best || an.per[0] || null;
   let opt = ev ? ev.best : null;
   if(ev && UI.ori){ const o = ev.options.find(x => x.vkey === UI.ori); if(o) opt = o; }
-  return { p, an, ev, opt, pal: ev ? ev.pallet : null };
+  const res = { p, an, ev, opt, pal: ev ? ev.pallet : null };
+  if(UI.edit && opt && opt.units){
+    const pal = S.pallets.find(x => x.id === UI.edit.palId) || res.pal;
+    res.base = opt; res.pal = pal; res.opt = manualOption(p, pal, UI.edit); res.edited = true;
+  } else UI.edit = null;
+  return res;
+}
+
+/* ================== EDITOR MANUAL DEL ARMADO ==================
+   Parte del armado calculado y deja sumar o quitar capas, columnas y filas.
+   Las capas se aplican sobre el patrón original; columnas y filas arman una cuadrícula simple. */
+const EDIT_MAX_OVER = 60, EDIT_MAX_H = 300, EDIT_MAX_UNITS = 6000;
+function oriDims(p, ori){ return { H:[p.L, p.W, p.H], W:[p.L, p.H, p.W], L:[p.W, p.H, p.L] }[ori]; }
+function editBase(p, E){ const [a, b, h] = oriDims(p, E.ori); return E.rot ? [b, a, h] : [a, b, h]; }
+function allowedOris(p){ return ['H', ...(p.upright ? [] : [p.allowW ? 'W' : null, p.allowL ? 'L' : null].filter(Boolean))]; }
+function gridOf(rects){
+  if(!rects.length) return null;
+  const w = rects[0].w, d = rects[0].d;
+  if(rects.some(r => r.w !== w || r.d !== d)) return null;
+  const xs = new Set(rects.map(r => Math.round(r.x))), ys = new Set(rects.map(r => Math.round(r.y)));
+  return xs.size * ys.size === rects.length ? { cols:xs.size, rows:ys.size, w, d } : null;
+}
+function fitGrid(E, p, pal, forceRot){
+  const [a, b] = oriDims(p, E.ori);
+  const n0 = Math.floor(pal.L / a) * Math.floor(pal.W / b), n1 = Math.floor(pal.L / b) * Math.floor(pal.W / a);
+  E.rot = forceRot != null ? forceRot : n1 > n0;
+  const [x, y] = editBase(p, E);
+  E.cols = Math.max(1, Math.floor(pal.L / x)); E.rows = Math.max(1, Math.floor(pal.W / y)); E.orig = null;
+}
+function editLimits(p, pal, E){
+  const [a, b, h] = editBase(p, E);
+  const per = E.orig ? E.orig.perLayer : E.cols * E.rows;
+  return {
+    cols: Math.max(1, Math.floor((pal.L + EDIT_MAX_OVER) / a)), rows: Math.max(1, Math.floor((pal.W + EDIT_MAX_OVER) / b)),
+    layers: Math.max(1, Math.min(Math.floor(EDIT_MAX_H / h), Math.floor(EDIT_MAX_UNITS / Math.max(1, per)))),
+    fitLayers: Math.max(1, Math.floor((pal.maxH - pal.H + 1e-6) / h))
+  };
+}
+function manualOption(p, pal, E){
+  const [a, b, h] = editBase(p, E);
+  let rects, perLayer, mixed = false, even = null;
+  if(E.orig){ rects = E.orig.rects; perLayer = E.orig.perLayer; mixed = E.orig.mixed; even = E.orig._even || null; }
+  else {
+    const raw = [];
+    for(let i = 0; i < E.cols; i++) for(let j = 0; j < E.rows; j++) raw.push({ x:i * mm(a), y:j * mm(b), w:mm(a), d:mm(b) });
+    rects = centerRects(raw, pal); perLayer = raw.length;
+  }
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  rects.forEach(r => { x0 = Math.min(x0, r.x); y0 = Math.min(y0, r.y); x1 = Math.max(x1, r.x + r.w); y1 = Math.max(y1, r.y + r.d); });
+  const footprint = rects.length ? [(x1 - x0) / 10, (y1 - y0) / 10] : [0, 0];
+  const excess = [Math.max(0, Math.round((footprint[0] - pal.L) * 10) / 10), Math.max(0, Math.round((footprint[1] - pal.W) * 10) / 10)];
+  const units = perLayer * E.layers, loadH = E.layers * h, loadNom = pal.maxH - pal.H;
+  const o = { key:'E', vkey:`E|${E.ori}|${E.rot ? 1 : 0}|${E.orig ? 'o' : E.cols + 'x' + E.rows}|${E.layers}`, edited:true,
+    label:`Editado · ${ORIENT_LABEL[E.ori].toLowerCase()}`, base:[a, b], h, perLayer, layers:E.layers, maxLayers:E.layers, units, limit:'manual',
+    rects, mixed, _even:even, footprint, excess, excessMax:Math.max(excess[0], excess[1]), usesExcess:excess[0] > 0.05 || excess[1] > 0.05,
+    area:[pal.L, pal.W], loadH, totalH:pal.H + loadH, weight:units * p.kg + pal.tare,
+    areaUtil:perLayer * a * b / (pal.L * pal.W), volUtil:loadNom > 0 ? units * p.L * p.W * p.H / (pal.L * pal.W * loadNom) : 0,
+    ti:perLayer, hi:E.layers, palletsNeeded:units > 0 ? Math.ceil(p.qty / units) : Infinity };
+  o.rack = rackFit(pal, o);
+  return o;
+}
+function enterEdit(){
+  if(!R || R.invalid || R.kit || !R.opt || !R.opt.units) return;
+  const o = R.opt, p = R.p, pal = R.pal, simple = ['H', 'W', 'L'].includes(o.key) && !o.blocks && !o.struct;
+  const E = { ori: simple ? o.key : 'H', rot:false, cols:1, rows:1, layers:1, orig:null, palId:pal.id, mode:UI.mode, units0:o.units };
+  if(simple && o.rects.length){
+    const g = gridOf(o.rects);
+    if(g){ E.cols = g.cols; E.rows = g.rows; E.rot = g.w !== mm(oriDims(p, E.ori)[0]); }
+    else E.orig = { rects:o.rects, perLayer:o.perLayer, mixed:o.mixed, _even:o._even };
+    E.layers = Math.max(1, o.layers);
+  } else { fitGrid(E, p, pal); E.layers = editLimits(p, pal, E).fitLayers; }
+  UI.pal = pal.id; UI.edit = E; UI.ori = null;
+  renderAll();
+  $('editCard').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+function exitEdit(msg){
+  if(!UI.edit) return;
+  UI.edit = null; renderAll();
+  if(msg) toast(msg);
+}
+function stepEdit(k, d){
+  const E = UI.edit; if(!E || !R || R.invalid) return;
+  const p = R.p, pal = R.pal;
+  if(k !== 'layers' && E.orig) fitGrid(E, p, pal, E.rot);
+  const lim = editLimits(p, pal, E);
+  const next = Math.min(lim[k], Math.max(1, E[k] + d));
+  if(next === E[k]){ toast(d > 0 ? 'Llegaste al máximo que se puede probar' : 'Mínimo 1'); return; }
+  E[k] = next;
+  const lim2 = editLimits(p, pal, E); E.layers = Math.min(E.layers, lim2.layers);
+  renderAll();
+}
+function setEditOri(ori){
+  const E = UI.edit; if(!E || E.ori === ori) return;
+  E.ori = ori; fitGrid(E, R.p, R.pal); E.layers = editLimits(R.p, R.pal, E).fitLayers; renderAll();
+}
+function rotateEdit(){
+  const E = UI.edit; if(!E) return;
+  fitGrid(E, R.p, R.pal, !E.rot); E.layers = Math.min(E.layers, editLimits(R.p, R.pal, E).layers); renderAll();
+}
+function editAlerts(p, pal, o){
+  const A = [], st = S.settings, net = o.weight - pal.tare;
+  if(o.totalH > st.rackH + 1e-6) A.push(['bad', `Alto ${fmt(o.totalH, 0)} cm: no entra en el rack (${fmt(st.rackH, 0)} cm)`]);
+  else if(o.totalH > pal.maxH + 1e-6) A.push(['warn', `Alto ${fmt(o.totalH, 0)} cm: pasa el alto máximo de la parihuela (${fmt(pal.maxH, 0)} cm)`]);
+  const cap = palKg(pal), capTxt = rackKgOn() && cap < pal.maxKg ? 'límite en rack sin travesaños' : 'parihuela';
+  if(p.kg > 0 && o.weight > cap + 1e-6) A.push(['bad', `Peso bruto ${kg(o.weight)}: supera los ${kg(cap)} (${capTxt})`]);
+  else if(p.kg > 0 && o.weight > cap * 0.9) A.push(['warn', `Peso bruto ${kg(o.weight)}: al límite de ${kg(cap)} (${capTxt})`]);
+  if(o.excessMax > pal.extra + 1e-6) A.push(['bad', `Sobresale ${fmt(o.excessMax)} cm: más de los ${fmt(pal.extra, 0)} cm permitidos`]);
+  else if(o.usesExcess) A.push(['warn', `Sobresale ${fmt(o.excessMax)} cm (permitido ${fmt(pal.extra, 0)} cm)`]);
+  if(o.rack.status !== 'ok' && o.totalH <= st.rackH + 1e-6) A.push([o.rack.status, o.rack.status === 'bad' ? `No entra en el hueco del rack: la carga mide ${fmt(o.rack.env[0])} × ${fmt(o.rack.env[1])} cm` : `Fondo ${fmt(o.rack.depth)} cm: pasa el estándar de ${fmt(st.rackD, 0)} cm (máx. ${fmt(st.rackDMax, 0)})`]);
+  if(p.fragile && o.layers > p.maxStack + 1) A.push(['bad', `Frágil: ${o.layers - 1} cajas encima de la de abajo (máx. ${p.maxStack})`]);
+  if(!(p.kg > 0)) A.push(['warn', 'Sin peso: no se valida la carga']);
+  if(!A.length) A.push(['ok', 'Dentro de los límites de parihuela y rack']);
+  return A;
+}
+function renderEdit(){
+  const card = $('editCard'), btn = $('btnEdit'), hint = $('editHint');
+  const can = R && !R.invalid && !R.kit && R.opt && R.opt.units;
+  btn.disabled = !can; btn.hidden = !!R.edited;
+  hint.textContent = R && R.kit ? 'El editor es para productos de un solo bulto.' : can ? 'Suma o quita capas, columnas y filas para probar tu propio criterio.' : 'Ingresa las medidas para poder editar.';
+  card.hidden = !R.edited;
+  if(!R.edited) return;
+  const E = UI.edit, p = R.p, pal = R.pal, o = R.opt, b = R.base, lim = editLimits(p, pal, E), [a, bb, h] = editBase(p, E);
+  $('backName').textContent = STRATS[E.mode].short;
+  $('vLayers').textContent = E.layers; $('vCols').textContent = E.orig ? '—' : E.cols; $('vRows').textContent = E.orig ? '—' : E.rows;
+  $('sLayers').textContent = `${fmt(o.loadH, 0)} cm de carga · caben ${lim.fitLayers}`;
+  $('sCols').textContent = E.orig ? 'patrón original' : `a lo largo · ${fmt(o.footprint[0])}/${fmt(pal.L, 0)} cm`;
+  $('sRows').textContent = E.orig ? 'patrón original' : `a lo ancho · ${fmt(o.footprint[1])}/${fmt(pal.W, 0)} cm`;
+  card.querySelectorAll('[data-st]').forEach(x => {
+    const k = x.dataset.st, d = +x.dataset.d, v = k === 'layers' ? E.layers : E[k];
+    x.disabled = !E.orig || k === 'layers' ? (d < 0 ? v <= 1 : v >= lim[k]) : false;
+  });
+  $('editNote').textContent = E.orig ? 'Las capas usan el patrón calculado. Al tocar columnas, filas, posición o girar, se arma una cuadrícula simple.' : `Caja de ${fmt(a)} × ${fmt(bb)} cm de base y ${fmt(h)} cm de alto. Más allá de la parihuela, las cajas se ven en rojo.`;
+  const oris = allowedOris(p);
+  $('editOri').innerHTML = ['H', 'W', 'L'].map(k => `<button type="button" class="pill" data-eori="${k}" aria-pressed="${E.ori === k}" ${oris.includes(k) ? '' : 'disabled title="No permitida para este producto"'}>${esc(ORIENT_LABEL[k])}</button>`).join('');
+  const dl = (x, y, inv) => { const d = y - x; if(!isFinite(d) || Math.abs(d) < 0.05) return '<td class="n">=</td>'; const good = inv ? d < 0 : d > 0; return `<td class="n ${good ? 'up' : 'down'}">${d > 0 ? '+' : ''}${fmt(d, 0)}</td>`; };
+  const pn = x => p.hasQty && isFinite(x.palletsNeeded) ? x.palletsNeeded : NaN;
+  $('editCmp').innerHTML = `<thead><tr><th></th><th class="n">${esc(STRATS[E.mode].short)}</th><th class="n">Editado</th><th class="n">Dif.</th></tr></thead><tbody>
+    <tr><td>Und por parihuela</td><td class="n">${b.units}</td><td class="n"><b>${o.units}</b></td>${dl(b.units, o.units)}</tr>
+    <tr><td>Capa × capas</td><td class="n">${esc(shortBase(b))}</td><td class="n">${o.perLayer}×${o.layers}</td><td class="n"></td></tr>
+    <tr><td>Alto total (cm)</td><td class="n">${fmt(b.totalH, 0)}</td><td class="n">${fmt(o.totalH, 0)}</td>${dl(b.totalH, o.totalH, true)}</tr>
+    <tr><td>Peso bruto (kg)</td><td class="n">${p.kg > 0 ? fmt(b.weight, 0) : '—'}</td><td class="n">${p.kg > 0 ? fmt(o.weight, 0) : '—'}</td>${p.kg > 0 ? dl(b.weight, o.weight, true) : '<td></td>'}</tr>
+    <tr><td>Parihuelas</td><td class="n">${isFinite(pn(b)) ? pn(b) : '—'}</td><td class="n">${isFinite(pn(o)) ? pn(o) : '—'}</td>${isFinite(pn(o)) ? dl(pn(b), pn(o), true) : '<td></td>'}</tr></tbody>`;
+  $('editAlerts').innerHTML = editAlerts(p, pal, o).map(([st, t]) => `<li><span class="st ${st}"></span><div><b>${t}</b></div><span></span></li>`).join('');
 }
 function baseTxt(o){
   if(o.blocks) return o.blocks.map((b, i) => `${i ? 'encima ' : 'base '}${b.perLayer} por capa × ${b.layers}`).join(' + ');
   if(o.struct) return `${o.ti} columnas de hasta ${o.hi} cajas · tope ${fmt(o.loadH, 0)} cm`;
-  return `${o.perLayer} por capa × ${o.layers} capa${o.layers > 1 ? 's' : ''} de alto`;
+  const last = o.units - (o.layers - 1) * o.perLayer;
+  return `${o.perLayer} por capa × ${o.layers} capa${o.layers > 1 ? 's' : ''} de alto${o.perLayer && last < o.perLayer ? ` · última con ${last}` : ''}`;
 }
 function shortBase(o){ return o.blocks ? o.blocks.map(b => `${b.perLayer}×${b.layers}`).join(' + ') : o.struct ? `${o.ti} col.` : `${o.perLayer}×${o.layers}`; }
 function lastTxt(p, o){
@@ -879,31 +1204,276 @@ function renderResult(){
     box.innerHTML = `<div class="empty"><b>No entra en ninguna parihuela</b><br>Revisa las medidas, otra parihuela o el tipo de armado.</div>`;
     $('sumbar').hidden = true; draw3D(null); $('v3dCap').textContent = ''; return;
   }
-  const chips = [o.rack ? rackChip(o.rack) : '', o.usesExcess ? `<span class="chip warn">⚠ sobresale ${fmt(o.excessMax)} cm</span>` : '', p.kg > 0 ? '' : '<span class="chip warn">sin peso</span>', p.fragile ? `<span class="chip">frágil · máx. ${p.maxStack} encima</span>` : ''].join('');
+  R.L = logistics();
+  const chips = [R.edited ? '<span class="chip">✎ editado a mano</span>' : '', o.rack ? rackChip(o.rack) : '', o.usesExcess ? `<span class="chip warn">⚠ sobresale ${fmt(o.excessMax)} cm</span>` : '', chipsFrom(R.L), p.fragile ? `<span class="chip">frágil · máx. ${p.maxStack} encima</span>` : ''].join('');
   if(R.kit){
     const m = R.m, parts = kitParts(p);
     box.innerHTML = `<div class="big"><b>${m.n}</b><span>juego${m.n > 1 ? 's' : ''} por parihuela</span></div>
       <div class="line">${o.blocks.map(b => `${esc(b.name)}: ${b.units}`).join(' · ')}</div>
       <div class="sub">${parts.length} bultos por juego · parihuela ${esc(pal.name)} ${fmt(pal.L, 0)}×${fmt(pal.W, 0)} · ${esc(STRATS[UI.mode].short)}</div>
-      <div class="facts"><div><small>Parihuelas</small><b>${p.hasQty ? o.palletsNeeded : '—'}</b></div><div><small>Alto total</small><b>${fmt(o.totalH, 0)} cm</b></div><div><small>Peso</small><b>${parts.every(x => x.kg > 0) ? fmt(o.weight, 0) + ' kg' : '—'}</b></div></div>
+      <div class="facts"><div><small>Parihuelas</small><b>${p.hasQty ? o.palletsNeeded : '—'}</b></div><div><small>Alto total</small><b>${fmt(o.totalH, 0)} cm</b></div><div><small>Peso</small><b>${parts.every(x => x.kg > 0) ? fmt(o.weight, 0) + ' kg' : '—'}</b></div><div><small>Manipulación</small><b>${crewFact()}</b></div></div>
       ${p.hasQty ? `<div class="line">Para ${fmt(p.qty, 0)} juegos: ${o.palletsNeeded} parihuela${o.palletsNeeded > 1 ? 's' : ''}${isFinite(R.K.sepTotal) ? ` (por bulto separado serían ${R.K.sepTotal})` : ''}</div>` : '<div class="sub">Pon la cantidad para saber cuántas parihuelas necesitas.</div>'}
-      <div class="chips">${chips}</div>`;
+      <div class="chips">${chips}</div>
+      <button class="btn sm copy" type="button" data-copy>⧉ Copiar ficha</button>`;
     setSum(`<b>${m.n}</b> juegos/parihuela${p.hasQty ? ` · <b>${o.palletsNeeded}</b> parih.` : ''}`, `${parts.length} bultos · ${fmt(o.totalH, 0)} cm de alto`);
   } else {
     box.innerHTML = `<div class="big"><b>${o.units}</b><span>und por parihuela</span></div>
       <div class="line">Base: ${baseTxt(o)}</div>
-      <div class="sub">Parihuela ${esc(pal.name)} ${fmt(pal.L, 0)}×${fmt(pal.W, 0)} · ${esc(o.label.toLowerCase())} · ${esc(STRATS[UI.mode].short)}</div>
-      <div class="facts"><div><small>Parihuelas</small><b>${p.hasQty ? o.palletsNeeded : '—'}</b></div><div><small>Alto total</small><b>${fmt(o.totalH, 0)} cm</b></div><div><small>Peso</small><b>${p.kg > 0 ? fmt(o.weight, 0) + ' kg' : '—'}</b></div></div>
+      <div class="sub">Parihuela ${esc(pal.name)} ${fmt(pal.L, 0)}×${fmt(pal.W, 0)} · ${esc(o.label.toLowerCase())} · ${R.edited ? `base ${esc(STRATS[UI.mode].short)}: ${R.base.units} und (${o.units - R.base.units >= 0 ? '+' : ''}${o.units - R.base.units})` : esc(STRATS[UI.mode].short)}</div>
+      <div class="facts"><div><small>Parihuelas</small><b>${p.hasQty ? o.palletsNeeded : '—'}</b></div><div><small>Alto total</small><b>${fmt(o.totalH, 0)} cm</b></div><div><small>Peso</small><b>${p.kg > 0 ? fmt(o.weight, 0) + ' kg' : '—'}</b></div><div><small>Manipulación</small><b>${crewFact()}</b></div></div>
       ${p.hasQty ? `<div class="line">Para ${fmt(p.qty, 0)} und: ${lastTxt(p, o)}</div>` : '<div class="sub">Pon la cantidad para saber cuántas parihuelas necesitas.</div>'}
-      <div class="chips">${chips}</div>`;
+      <div class="chips">${chips}</div>
+      <button class="btn sm copy" type="button" data-copy>⧉ Copiar ficha</button>`;
     setSum(`<b>${o.units}</b> und/parihuela${p.hasQty ? ` · <b>${o.palletsNeeded}</b> parih.` : ''}`, `${baseTxt(o)} · ${fmt(o.totalH, 0)} cm`);
   }
   $('v3dCap').textContent = R.kit ? `${R.m.n} juegos · cada color es un bulto` : `${o.units} cajas`;
   if(!T.ok && !T.loading && !T.tried){ T.tried = true; enable3D().then(() => { $('zoomBox').hidden = !T.ok; }); }
   draw3D({ pal, opt:o });
 }
+function crewFact(){ const c = crew(heaviestPart().kg); return c ? (c.equip ? 'equipo' : c.n === 1 ? '1 pers.' : c.n + ' pers.') : '—'; }
+const plain = h => new DOMParser().parseFromString(String(h), 'text/html').body.textContent;
+/* Ficha en texto plano para pegar en WhatsApp o Excel. No se guarda nada. */
+function buildFicha(){
+  const p = R.p, o = R.opt, pal = R.pal, L = R.L || logistics(), hv = heaviestPart(), c = crew(hv.kg);
+  const parts = R.kit ? kitParts(p) : null, dims = x => `${fmt(x.H)}×${fmt(x.W)}×${fmt(x.L)} cm`;
+  const out = [`PALETIZADO${P.sku && P.sku.trim() ? ' · ' + P.sku.trim() : ''}`];
+  if(R.kit) parts.forEach(x => out.push(`${x.name}: ${dims(x)} · ${x.kg > 0 ? fmt(x.kg) + ' kg' : 'sin peso'} · ×${x.q}`));
+  else out.push(`Caja (al×an×la): ${dims(p)} · ${p.kg > 0 ? fmt(p.kg) + ' kg' : 'sin peso'}`);
+  out.push(`Armado: ${R.edited ? 'editado a mano (base ' + STRATS[UI.edit.mode].short + ')' : STRATS[UI.mode].short} · ${pal.name} ${fmt(pal.L, 0)}×${fmt(pal.W, 0)}`);
+  out.push(R.kit ? `${R.m.n} juegos por parihuela (${o.blocks.map(b => `${b.name}: ${b.units}`).join(', ')})` : `${o.units} und por parihuela · ${baseTxt(o)}`);
+  out.push(`Alto total ${fmt(o.totalH, 0)} cm · peso bruto ${o.weight > pal.tare ? fmt(o.weight, 0) + ' kg' : '—'} (máx. ${fmt(palKg(pal), 0)} kg)`);
+  if(p.hasQty) out.push(`Cantidad ${fmt(p.qty, 0)} ${R.kit ? 'juegos' : 'und'} → ${o.palletsNeeded} parihuela${o.palletsNeeded > 1 ? 's' : ''}${R.kit ? '' : ' (' + lastTxt(p, o) + ')'}`);
+  if(c) out.push(`Manipulación: ${c.txt}${c.n > 1 && !c.equip ? ` (≈${fmt(c.each, 0)} kg c/u)` : ''}`);
+  out.push(`Rack: ${o.rack.status === 'ok' ? `entra ✓ ${o.rack.perBay} por hueco` : o.rack.status === 'warn' ? 'al límite' : 'NO entra'}`);
+  const al = L.checks.filter(x => x.st === 'bad' || x.st === 'warn').sort((x, y) => ST_RANK[y.st] - ST_RANK[x.st]);
+  out.push(al.length ? 'Alertas:' : 'Sin alertas.');
+  al.forEach(x => out.push(`${x.st === 'bad' ? '✕' : '⚠'} ${plain(x.t)}`));
+  return out.join('\n');
+}
+function copyFicha(){
+  const txt = buildFicha();
+  copyText('Ficha para copiar', txt, 'Ficha copiada: pégala en WhatsApp o Excel');
+}
 function rackChip(r){ return r.status === 'ok' ? `<span class="chip ok">Rack ✓ ${r.perBay} por hueco</span>` : r.status === 'warn' ? '<span class="chip warn">⚠ rack al límite</span>' : '<span class="chip bad">✕ no entra en el rack</span>'; }
 function setSum(main, sub){ $('sumTxt').innerHTML = `${main}<small>${esc(sub)}</small>`; $('sumbar').hidden = UI.sec !== 'calc'; }
+
+/* ================== PERSONAS PARA MOVER UN BULTO ==================
+   Referencia R.M. 375-2008-TR: 25 kg por persona. Más de 100 kg o más de 4 personas: solo con equipo. */
+function crew(kgv){
+  if(!(kgv > 0)) return null;
+  const n = Math.max(1, Math.ceil(kgv / REFS.manual.general)), equip = kgv > 100 || n > 4;
+  return { n, equip, txt: equip ? 'solo con equipo' : n === 1 ? '1 persona' : `${n} personas`, each: kgv / n };
+}
+function heaviestPart(){ const parts = R.kit ? kitParts(R.p) : [{ name:'Caja', kg:R.p.kg }]; return parts.reduce((a, x) => (x.kg || 0) > (a.kg || 0) ? x : a, parts[0]); }
+
+/* ================== VALIDACIÓN LOGÍSTICA ================== */
+const ST_RANK = { ok:0, info:0, warn:1, bad:2 };
+const worst = list => list.reduce((w, c) => ST_RANK[c.st] > ST_RANK[w] ? c.st : w, 'ok');
+const m3 = v => isFinite(v) ? `${fmt(v, v < 1 ? 3 : 2)} m³` : '—';
+const kg = v => v > 0 ? `${fmt(v, v < 100 ? 1 : 0)} kg` : '—';
+const STAGES = [['ingreso','Ingreso y recepción'],['paletizado','Paletizado'],['almacen','Almacenaje en rack'],['despacho','Despacho al cliente']];
+
+/* Parihuela de referencia (ISO 6780 / EPAL / GMA) con la misma medida, en cualquier sentido, ±3 cm. */
+function stdPallet(pal){
+  const near = (a, b) => Math.abs(a - b) <= 3;
+  return REFS.pallets.find(r => (near(r.L, pal.L) && near(r.W, pal.W)) || (near(r.L, pal.W) && near(r.W, pal.L))) || null;
+}
+function areaUse(o, pal){
+  const rects = o.blocks ? o.blocks[0].rects : o.rects;
+  if(!rects || !rects.length) return NaN;
+  return rects.reduce((s, r) => s + r.w * r.d, 0) / (mm(pal.L) * mm(pal.W));
+}
+function logistics(){
+  const p = R.p, o = R.opt, pal = R.pal, st = S.settings, rk = o.rack;
+  const parts = R.kit ? kitParts(p) : [{ name:'Caja', H:p.H, W:p.W, L:p.L, kg:p.kg, q:1 }];
+  const uName = R.kit ? 'juego' : 'caja', uPl = R.kit ? 'juegos' : 'und';
+  const perPal = R.kit ? R.m.n : o.units;
+  const volUnit = parts.reduce((s, x) => s + x.L * x.W * x.H * x.q, 0) / 1e6;
+  const hasKg = parts.every(x => x.kg > 0);
+  const kgUnit = hasKg ? parts.reduce((s, x) => s + x.kg * x.q, 0) : 0;
+  const heavy = parts.reduce((a, x) => (x.kg || 0) > (a.kg || 0) ? x : a, parts[0]);
+  const bigSide = Math.max(...parts.map(x => Math.max(x.L, x.W, x.H)));
+  const bigFace = Math.max(...parts.map(x => [x.L, x.W, x.H].sort((m, n) => n - m)[1]));   // 2.º lado mayor: la cara supera 60×60 si este pasa 60
+  const dens = hasKg ? kgUnit / volUnit : NaN;
+  const net = hasKg ? o.weight - pal.tare : 0, gross = hasKg ? o.weight : 0;
+  const envL = Math.max(pal.L, o.footprint[0] || 0), envW = Math.max(pal.W, o.footprint[1] || 0);
+  const palVol = envL * envW * o.totalH / 1e6, loadVol = perPal * volUnit;
+  const cube = loadVol / (pal.L * pal.W * Math.max(1, pal.maxH - pal.H) / 1e6);
+  const area = areaUse(o, pal);
+  const cap = palKg(pal), rackCap = rackKgOn() && cap < pal.maxKg, capName = rackCap ? 'límite en rack sin travesaños' : 'capacidad de la parihuela';
+  const capPct = cap > 0 && hasKg ? gross / cap : NaN;
+  const n = p.hasQty ? o.palletsNeeded : 0, bays = n && rk.perBay ? Math.ceil(n / rk.perBay) : 0;
+  const totVol = p.hasQty ? p.qty * volUnit : NaN, totKg = p.hasQty && hasKg ? p.qty * kgUnit + n * pal.tare : NaN;
+  const sp = stdPallet(pal), cw = crew(heavy.kg);
+  const C = [], add = (stage, st, t, d, src, chip) => C.push({ stage, st, t, d, src, chip });
+  const M = REFS.manual;
+
+  /* 1 · Ingreso */
+  if(!hasKg) add('ingreso', 'warn', 'Falta el peso', `Sin peso no se valida la carga de la parihuela, la ergonomía ni el flete.${R.kit ? ' Completa el peso de todos los bultos.' : ''}`, 'interno', 'sin peso');
+  else {
+    const hk = heavy.kg, unit = R.kit ? `bulto (${esc(heavy.name)})` : 'caja';
+    if(cw.equip) add('ingreso', 'bad', `${fmt(hk)} kg por ${unit}: solo con equipo`, `Repartido a ${M.general} kg por persona harían falta ${cw.n}: más de 4 personas o más de 100 kg ya no se mueve a mano. Usa montacargas, apilador o traspaleta.`, 'rm375', `✕ ${fmt(hk)} kg: solo con equipo`);
+    else if(cw.n > 1) add('ingreso', 'warn', `${fmt(hk)} kg por ${unit}: ${cw.n} personas`, `Supera los ${M.general} kg de referencia por persona: levantar entre ${cw.n} (≈${fmt(cw.each, 0)} kg cada uno), coordinado, o con ayuda mecánica.`, 'rm375', `👥 ${cw.n} personas por bulto`);
+    else if(hk > M.protegido) add('ingreso', 'warn', `${fmt(hk)} kg por ${unit}: 1 persona (varón)`, `Entre ${M.protegido} y ${M.general} kg: manual para varones. Para mujeres y adolescentes la referencia es ${M.protegido} kg.`, 'rm375');
+    else add('ingreso', 'ok', `${fmt(hk)} kg por ${unit}: 1 persona`, `Dentro de los ${M.protegido} kg de mayor protección: la puede mover cualquier trabajador.`, 'rm375');
+  }
+  if(bigFace > M.lado) add('ingreso', 'warn', `Cara mayor a ${M.lado}×${M.lado} cm: carga voluminosa`, `Dos lados pasan los ${M.lado} cm. La norma pide reducir estas cargas o moverlas entre dos o con equipo; cuida la visibilidad al cargarla.`, 'rm375', '⚠ caja voluminosa');
+  else add('ingreso', 'ok', `Lado mayor ${fmt(bigSide)} cm`, `Ninguna cara pasa ${M.lado}×${M.lado} cm, el tamaño que la norma pide no superar al mover a mano.`, 'rm375');
+
+  /* 2 · Paletizado */
+  if(hasKg){
+    const s = capPct > 1 ? 'bad' : capPct >= 0.9 ? 'warn' : 'ok';
+    add('paletizado', s, `Peso bruto ${kg(gross)} de ${kg(cap)} (${pct(capPct)})`, `${s === 'ok' ? 'Dentro del' : s === 'warn' ? 'Al límite del' : 'Supera el'} ${capName}${rackCap ? ` (la parihuela admite ${kg(pal.maxKg)} en piso)` : ''}.${s === 'warn' ? ' Revisa el estado de la parihuela y reparte la carga en toda la superficie.' : s === 'bad' ? ' Baja capas o usa otra parihuela.' : ''}`, rackCap ? 'iso8611' : 'interno', s === 'ok' ? '' : `${s === 'bad' ? '✕' : '⚠'} carga ${pct(capPct)}`);
+  }
+  if(sp){
+    let s = 'ok', d = `Referencia ${sp.name}: ${fmt(sp.swl, 0)} kg de carga segura repartida.`;
+    if(hasKg && net > sp.swl){ s = 'bad'; d = `La carga supera los ${fmt(sp.swl, 0)} kg de referencia de una ${sp.name}.`; }
+    else if(hasKg && sp.uneven && net > sp.uneven){ s = 'warn'; d = `Pasa los ${fmt(sp.uneven, 0)} kg permitidos si la carga no está repartida: debe cubrir toda la superficie de forma pareja.`; }
+    if(pal.maxKg > sp.swl){ s = s === 'bad' ? 'bad' : 'warn'; d += ` La capacidad configurada (${fmt(pal.maxKg, 0)} kg) es mayor que la de referencia.`; }
+    add('paletizado', s, `Medida estándar ${fmt(pal.L, 0)}×${fmt(pal.W, 0)} (${sp.name})`, d, sp.src, s === 'ok' ? '' : '⚠ capacidad de referencia');
+  }
+  const cs = cube >= 0.75 ? 'ok' : cube >= 0.5 ? 'info' : 'warn';
+  add('paletizado', cs, `Aprovechamiento del volumen ${pct(cube)}`, cs === 'ok' ? 'Buen uso del espacio útil de la parihuela.' : cs === 'info' ? 'Uso medio: compara con otra parihuela o tipo de armado.' : 'Mucho aire: prueba otra parihuela, otra posición de la caja o “Máxima cantidad”.', 'interno', cs === 'warn' ? `⚠ volumen ${pct(cube)}` : '');
+  if(o.edited && o.totalH > pal.maxH + 1e-6) add('paletizado', o.totalH > st.rackH + 1e-6 ? 'bad' : 'warn', `Alto ${fmt(o.totalH, 0)} cm: pasa el máximo de la parihuela (${fmt(pal.maxH, 0)} cm)`, 'El armado editado sube más de lo configurado: más inestable y riesgo con la viga del rack.', 'interno', '⚠ alto sobre el máximo');
+  if(o.edited && p.fragile && o.layers > p.maxStack + 1) add('paletizado', 'bad', `Frágil: ${o.layers - 1} cajas encima`, `La caja de abajo admite máx. ${p.maxStack} encima.`, 'interno', '✕ frágil sobrecargada');
+  if(o.usesExcess) add('paletizado', o.edited && o.excessMax > pal.extra + 1e-6 ? 'bad' : 'warn', `Sobresale ${fmt(o.excessMax)} cm`, 'La carga que sobresale se golpea con el montacargas y en el rack: protege las esquinas.', 'interno');
+
+  /* 3 · Almacenaje */
+  add('almacen', rk.status, rk.status === 'ok' ? `Entra en el rack: ${rk.perBay} por hueco` : rk.status === 'warn' ? 'Rack al límite' : 'No entra en el rack', `${esc(rackTxt(rk))}. Hueco ${fmt(st.rackL, 0)} × ${fmt(st.rackD, 0)}–${fmt(st.rackDMax, 0)} × ${fmt(st.rackH, 0)} cm.`, 'interno');
+  if(p.fragile) add('almacen', 'warn', 'Frágil: no apilar en piso', 'Guárdala solo en rack o en una sola altura sobre el piso.', 'interno');
+  else if(sp && hasKg){
+    const lv = 1 + Math.floor(sp.stack / gross);
+    add('almacen', 'info', `Apilado en piso: hasta ${lv} niveles por peso`, `La parihuela de abajo soporta máx. ${fmt(sp.stack, 0)} kg encima en piso firme y parejo. La resistencia de la caja puede limitar antes: verifica que no se aplaste.`, sp.src);
+  }
+
+  /* 4 · Despacho */
+  if(cw){
+    const st = cw.n === 1 ? 'ok' : 'bad';
+    add('despacho', st, cw.n === 1 ? 'Picking: 1 auxiliar puede solo' : cw.equip ? 'Picking: solo con equipo' : 'Picking: 1 auxiliar no puede solo', cw.n === 1 ? `Bulto de ${kg(heavy.kg)}: lo mueve una persona al armar el pedido.` : cw.equip ? `Bulto de ${kg(heavy.kg)}: despachar moviendo la parihuela completa o con equipo, no a mano.` : `Bulto de ${kg(heavy.kg)}: necesita ${cw.n} personas. Programa apoyo en picking o despacha la parihuela completa para no retrasar el pedido.`, 'rm375', st === 'ok' ? '' : cw.equip ? '✕ picking con equipo' : `✕ picking: ${cw.n} personas`);
+  }
+
+  /* Datos por etapa (tabla clave: valor) */
+  const rows = {
+    ingreso: [
+      [`Medidas (al × an × la)`, R.kit ? `${parts.length} bultos` : `${fmt(p.H)} × ${fmt(p.W)} × ${fmt(p.L)} cm`],
+      [`Volumen por ${uName}`, m3(volUnit)],
+      [`Peso por ${uName}`, kg(kgUnit)],
+      ['Bulto más pesado', hasKg ? `${R.kit ? esc(heavy.name) + ' · ' : ''}${kg(heavy.kg)}` : '—'],
+      ['Lado mayor', `${fmt(bigSide)} cm`],
+      ['Densidad', hasKg ? `${fmt(dens, 0)} kg/m³` : '—'],
+      ['Personas para moverlo', cw ? (cw.equip ? 'solo con equipo' : `${cw.txt}${cw.n > 1 ? ` (≈${fmt(cw.each, 0)} kg c/u)` : ''}`) : '—'],
+      ['Posiciones permitidas', ['Como se midió', p.allowW ? 'de costado' : '', p.allowL ? 'de punta' : ''].filter(Boolean).join(' · ')]
+    ],
+    paletizado: [
+      ['Parihuela', `${esc(pal.name)} ${fmt(pal.L, 0)} × ${fmt(pal.W, 0)} × ${fmt(pal.H)} cm`],
+      ['Armado', R.kit ? `${o.blocks.length} bloques` : esc(shortBase(o))],
+      [`${R.kit ? 'Juegos' : 'Unidades'} por parihuela`, `${perPal}`],
+      ['Alto de carga / total', `${fmt(o.loadH, 0)} / ${fmt(o.totalH, 0)} cm`],
+      ['Peso neto / bruto', hasKg ? `${kg(net)} / ${kg(gross)}` : '—'],
+      ['Capacidad usada (bruto)', hasKg ? `${pct(capPct)} de ${kg(cap)}` : '—'],
+      ['Límite en rack sin travesaños', rackKgOn() ? kg(S.settings.rackKg) : 'no aplica (con travesaños)'],
+      ['Volumen de la carga', m3(loadVol)],
+      ['Aprovechamiento área / volumen', `${isFinite(area) ? pct(Math.min(1, area)) : '—'} / ${pct(cube)}`],
+      ['Densidad de la parihuela', hasKg ? `${fmt(gross / palVol, 0)} kg/m³` : '—']
+    ],
+    almacen: [
+      ['Hueco de rack', `${fmt(st.rackL, 0)} × ${fmt(st.rackD, 0)}–${fmt(st.rackDMax, 0)} × ${fmt(st.rackH, 0)} cm`],
+      ['Frente × fondo de la carga', `${fmt(rk.front)} × ${fmt(rk.depth)} cm`],
+      ['Alto total vs rack', `${fmt(o.totalH, 0)} / ${fmt(st.rackH, 0)} cm`],
+      ['Parihuelas por hueco', rk.perBay ? `${rk.perBay}` : 'no entra'],
+      ['Cantidad del pedido', p.hasQty ? `${fmt(p.qty, 0)} ${uPl}` : '—'],
+      ['Parihuelas / huecos', p.hasQty ? `${n} / ${bays || '—'}` : '—'],
+      ['Volumen / peso del pedido', p.hasQty ? `${m3(totVol)} / ${hasKg ? kg(totKg) : '—'}` : '—']
+    ],
+    despacho: [
+      ['Bajada a picking', 'parihuela completa a nivel 1 (trilateral)'],
+      [`${R.kit ? 'Bultos' : 'Cajas'} por parihuela`, `${R.kit ? perPal * parts.reduce((t, x) => t + x.q, 0) : perPal}`],
+      ['Peso del bulto más pesado', hasKg ? kg(heavy.kg) : '—'],
+      ['Personas en picking', cw ? cw.txt : '—'],
+      ['Volumen exterior de la parihuela', m3(palVol)]
+    ]
+  };
+
+  const capSt = !hasKg ? 'warn' : capPct > 1 ? 'bad' : capPct >= 0.9 ? 'warn' : 'ok';
+  const ergo = C.find(c => c.src === 'rm375' && c.stage === 'ingreso' && /kg/.test(c.t));
+  const kpis = [
+    [R.kit ? 'Juegos por parihuela' : 'Und por parihuela', `${perPal}`, R.kit ? `${parts.length} bultos por juego` : esc(baseTxt(o)), 'info'],
+    ['Parihuelas', p.hasQty ? `${n}` : '—', p.hasQty ? `${bays || '—'} hueco${bays === 1 ? '' : 's'} de rack` : 'ingresa la cantidad', 'info'],
+    ['Alto total', `${fmt(o.totalH, 0)} cm`, `rack ${fmt(st.rackH, 0)} cm`, rk.hStatus],
+    ['Peso bruto', hasKg ? kg(gross) : '—', hasKg ? `${pct(capPct)} de ${kg(cap)}${rackCap ? ' (rack)' : ''}` : 'falta el peso', capSt],
+    ['Volumen usado', pct(cube), `${m3(loadVol)} de carga`, cs],
+    [R.kit ? 'Bulto más pesado' : 'Peso por caja', hasKg ? kg(heavy.kg) : '—', cw ? (cw.equip ? 'solo con equipo' : cw.txt + ' para moverlo') : 'falta el peso', ergo ? ergo.st : 'warn'],
+    [`Volumen por ${uName}`, m3(volUnit), p.hasQty ? `pedido ${m3(totVol)}` : `densidad ${hasKg ? fmt(dens, 0) + ' kg/m³' : '—'}`, 'info'],
+    ['Rack', rk.status === 'ok' ? 'Entra ✓' : rk.status === 'warn' ? 'Al límite' : 'No entra', rk.perBay ? `${rk.perBay} por hueco · fondo ${fmt(rk.depth, 0)} cm` : 'revisa medidas', rk.status]
+  ];
+  return { checks:C, rows, kpis, verdict: worst(C) };
+}
+function chipsFrom(L){
+  return L.checks.filter(c => c.chip && (c.st === 'warn' || c.st === 'bad')).slice(0, 3).map(c => `<span class="chip ${c.st}">${esc(c.chip)}</span>`).join('');
+}
+function renderReport(L){
+  const bad = L.checks.filter(c => c.st === 'bad').length, warn = L.checks.filter(c => c.st === 'warn').length;
+  const v = L.verdict, msg = v === 'ok' ? 'Todo dentro de norma' : v === 'warn' ? `${warn} alerta${warn > 1 ? 's' : ''} por revisar` : `${bad} punto${bad > 1 ? 's' : ''} no cumple${bad > 1 ? 'n' : ''}`;
+  const sub = v === 'ok' ? 'Puedes armar así.' : v === 'warn' ? 'Se puede armar con las precauciones indicadas.' : 'Corrígelo antes de armar.';
+  $('verdict').innerHTML = `<div class="verdict ${v}"><i></i><div>${msg}<br><span>${sub}</span></div></div>`;
+  $('sumCap').textContent = `${R.pal.name} · ${STRATS[UI.mode].short}`;
+  $('kpis').innerHTML = L.kpis.map(([t, val, s, cls]) => `<div class="kpi ${cls}"><small>${esc(t)}</small><b>${val}</b><span>${s}</span></div>`).join('');
+  const order = Object.fromEntries(STAGES.map(([k], i) => [k, i]));
+  const list = [...L.checks].sort((a, b) => ST_RANK[b.st] - ST_RANK[a.st] || order[a.stage] - order[b.stage]);
+  $('checks').innerHTML = list.map(c => `<li><span class="st ${c.st}"></span><div><b>${c.t}</b><p>${c.d}</p></div><button type="button" class="src" data-src="${c.src}">${esc(SRC_TAG[c.src])}</button></li>`).join('');
+  $('flow').innerHTML = STAGES.map(([k, t], i) => {
+    const cs = L.checks.filter(c => c.stage === k), w = worst(cs);
+    return `<details class="stage"${i === 0 ? ' open' : ''}><summary><span class="step">${i + 1}</span>${t}<span class="cnt"><span class="st ${w}" title="${w === 'ok' ? 'sin alertas' : 'con alertas'}"></span></span></summary><div class="body"><table class="kv">${L.rows[k].map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</table></div></details>`;
+  }).join('');
+}
+/* ================== REPORTE (texto para copiar y CSV para Excel) ================== */
+function reportData(){
+  const L = R.L || logistics(), p = R.p, pal = R.pal;
+  const head = [['SKU / descripción', P.sku && P.sku.trim() ? P.sku.trim() : '—'], ['Fecha', new Date().toLocaleString('es-PE')],
+    ['Tipo de armado', R.edited ? `editado a mano (base ${STRATS[UI.edit.mode].short})` : STRATS[UI.mode].short], ['Parihuela', `${pal.name} ${fmt(pal.L, 0)}×${fmt(pal.W, 0)}`],
+    ['Resultado', L.verdict === 'ok' ? 'Todo dentro de norma' : L.verdict === 'warn' ? 'Con alertas por revisar' : 'Hay puntos que no cumplen']];
+  const kpis = L.kpis.map(([t, v, sub]) => [plain(t), plain(v), plain(sub)]);
+  const stages = STAGES.map(([k, t]) => ({ t, rows: L.rows[k].map(([a, b]) => [plain(a), plain(b)]) }));
+  const alerts = L.checks.filter(x => x.st === 'bad' || x.st === 'warn').sort((x, y) => ST_RANK[y.st] - ST_RANK[x.st]).map(x => [x.st === 'bad' ? 'No cumple' : 'Alerta', plain(x.t), plain(x.d)]);
+  return { head, kpis, stages, alerts };
+}
+function reportText(){
+  const d = reportData(), out = ['REPORTE DE PALETIZADO', ...d.head.map(([a, b]) => `${a}: ${b}`), '', 'RESUMEN', ...d.kpis.map(([t, v, s]) => `• ${t}: ${v} · ${s}`)];
+  d.stages.forEach((st, i) => { out.push('', `${i + 1}. ${st.t.toUpperCase()}`); st.rows.forEach(([a, b]) => out.push(`• ${a}: ${b}`)); });
+  out.push('', 'ALERTAS'); if(!d.alerts.length) out.push('Sin alertas.');
+  d.alerts.forEach(([st, t]) => out.push(`${st === 'No cumple' ? '✕' : '⚠'} ${t}`));
+  return out.join('\n');
+}
+function reportCSV(){
+  const d = reportData(), q = v => `"${String(v).replace(/"/g, '""')}"`, rows = [['Sección', 'Dato', 'Valor', 'Detalle']];
+  d.head.forEach(([a, b]) => rows.push(['General', a, b, '']));
+  d.kpis.forEach(([t, v, s]) => rows.push(['Resumen', t, v, s]));
+  d.stages.forEach(st => st.rows.forEach(([a, b]) => rows.push([st.t, a, b, ''])));
+  d.alerts.forEach(([st, t, det]) => rows.push(['Alertas', st, t, det]));
+  return '\uFEFF' + rows.map(r => r.map(q).join(';')).join('\r\n');   // ; y BOM: Excel en español lo abre en columnas y con tildes
+}
+function showCopyBox(title, txt){ $('copyTitle').textContent = title; $('copyTxt').value = txt; $('copyBox').hidden = false; $('copyTxt').focus(); $('copyTxt').select(); $('copyBox').scrollIntoView({ behavior:'smooth', block:'center' }); }
+function copyText(title, txt, okMsg){
+  try { navigator.clipboard.writeText(txt).then(() => { $('copyBox').hidden = true; toast(okMsg); }, () => showCopyBox(title, txt)); } catch(e){ showCopyBox(title, txt); }
+}
+let DL = null;
+async function downloadCSV(){
+  const name = `reporte-paletizado-${(P.sku || 'producto').trim().replace(/[^\w-]+/g, '_').slice(0, 40) || 'producto'}.csv`;
+  try {
+    if(DL === null) DL = window.claude && window.claude.use ? await window.claude.use('downloads') : false;
+    if(!DL){   // fuera de Claude (GitHub Pages o archivo local): descarga directa del navegador
+      try {
+        const url = URL.createObjectURL(new Blob([reportCSV()], { type:'text/csv;charset=utf-8' })), a = document.createElement('a');
+        a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+      } catch(e){ showCopyBox('Reporte (CSV)', reportCSV()); toast('Descarga no disponible aquí: copia el texto'); }
+      return;
+    }
+    await DL.save({ filename:name, data:reportCSV() });
+  } catch(e){ toast('No se descargó el reporte'); }
+}
+function renderSources(){
+  $('srcs').innerHTML = Object.entries(SOURCES).map(([k, s]) => `<li id="src-${k}">${s.u ? `<a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a>` : `<b>${esc(s.t)}</b>`}<small>${esc(s.d)}</small></li>`).join('');
+}
 
 /* ================== 2. POR QUÉ ================== */
 function notesFor(){
@@ -922,6 +1492,8 @@ function notesFor(){
     return out.join('');
   }
   const an = R.an, ev = R.ev;
+  if(R.edited){ const E = UI.edit, d = o.units - R.base.units;
+    N(`<b>Armado editado a mano:</b> ${o.perLayer} por capa${E.orig ? ' (patrón calculado)' : ` (${E.cols} columnas × ${E.rows} filas)`} × ${o.layers} capa${o.layers > 1 ? 's' : ''}, caja ${esc(o.label.replace('Editado · ', ''))}. “${esc(STRATS[E.mode].short)}” daba ${R.base.units} und; ahora ${o.units} (${d >= 0 ? '+' : ''}${d}). Las alertas de abajo validan este armado.`, editAlerts(p, pal, o).some(x => x[0] === 'bad') ? 'bad' : ''); }
   N(`${o.struct ? `${o.ti} columnas de hasta ${o.hi} cajas.` : o.blocks ? `${o.blocks.map(b => `${b.perLayer}×${b.layers}`).join(' + ')} (base + relleno).` : `Ti×Hi = ${o.ti}×${o.hi}: ${o.ti} cajas por capa y ${o.hi} capas.`} El límite lo pone ${LIMIT_TXT[o.limit] || 'la medida de la parihuela'}.`);
   if(an.best && (an.best.pallet.id !== pal.id || an.best.best.vkey !== o.vkey)) N(`Para este tipo de armado conviene la parihuela <b>${esc(an.best.pallet.name)}</b> con ${an.best.best.units} und.`);
   if(UI.mode !== 'max'){ const mx = analyse(p, 'max').best; if(mx && mx.best.units > o.units) N(`En “Máxima cantidad” entrarían ${mx.best.units} und (${mx.best.units - o.units} más), pero ${mx.best.usesExcess ? 'con carga que sobresale' : mx.best.key === 'M' || mx.best.key === 'V' ? 'mezclando cajas paradas y echadas' : 'con capa incompleta o al límite de alto y peso'}.`); }
@@ -941,10 +1513,11 @@ function notesFor(){
 }
 function renderInfo(){
   const ok = !R.invalid && R.opt && R.opt.units && (!R.kit || R.m);
-  $('infoEmpty').hidden = ok; ['cNotes','cTops','cModes','cPal','cOri'].forEach(id => $(id).hidden = !ok);
-  renderCfg();
+  $('infoEmpty').hidden = ok; ['cSum','cChecks','cNotes','cTops','cFlow','cModes','cPal','cOri'].forEach(id => $(id).hidden = !ok);
+  renderCfg(); renderSources();
   if(!ok) return;
   const p = R.p, o = R.opt, pal = R.pal;
+  renderReport(R.L || (R.L = logistics()));
   $('notes').innerHTML = notesFor();
   if(R.kit) $('tops').innerHTML = o.blocks.map(b => `<figure><figcaption><i class="kdot" style="background:var(${KIT_COLORS[b.i % KIT_COLORS.length]})"></i>${esc(b.name)} · ${b.perLayer} por capa × ${b.layers}</figcaption>${topSVG(pal, b.rects, b.name)}</figure>`).join('');
   else renderTops(pal, o);
@@ -955,7 +1528,7 @@ function renderInfo(){
     else { const an = analyse(p, k), ev = UI.pal === 'auto' ? an.best : an.per.find(e => e.pallet.id === UI.pal); x = ev && ev.best.units ? { u:ev.best.units, o:ev.best } : null; }
     return `<tr class="clk${k === UI.mode ? ' sel' : ''}" data-mode="${k}"><td><b>${esc(STRATS[k].short)}</b></td><td class="n"><b>${x ? x.u : '—'}</b></td><td class="n">${x ? esc(shortBase(x.o)) : 'no entra'}</td><td class="n">${x ? fmt(x.o.totalH, 0) : '—'}</td><td class="n">${x && p.hasQty ? x.o.palletsNeeded : '—'}</td><td>${x ? rackTag(x.o.rack) : ''}</td></tr>`;
   }).join('')}</tbody>`;
-  $('rules').innerHTML = stratRules(UI.mode).map(t => `<i>${esc(t)}</i>`).join('') + `<i>Rack: alto ${fmt(S.settings.rackH, 0)} · fondo ${fmt(S.settings.rackD, 0)}–${fmt(S.settings.rackDMax, 0)} · largo ${fmt(S.settings.rackL, 0)} cm</i>`;
+  $('rules').innerHTML = stratRules(UI.mode).map(t => `<i>${esc(t)}</i>`).join('') + `<i>Rack: alto ${fmt(S.settings.rackH, 0)} · fondo ${fmt(S.settings.rackD, 0)}–${fmt(S.settings.rackDMax, 0)} · largo ${fmt(S.settings.rackL, 0)} cm${rackKgOn() ? ` · máx. ${fmt(S.settings.rackKg, 0)} kg sin travesaños` : ''}</i>`;
   // comparación por parihuela
   if(R.kit){
     $('tblPallets').innerHTML = `<thead><tr><th>Parihuela</th><th class="n">Medida</th><th class="n">Juegos</th><th class="n">Parih.</th><th class="n">Alto</th><th>Rack</th></tr></thead><tbody>${R.K.mixed.map(x => x.n
@@ -975,8 +1548,9 @@ function renderCfg(){
   if($('cCfg').contains(document.activeElement)) return;
   const pf = [['name','Nombre','text'],['L','Largo'],['W','Ancho'],['H','Alto parih.'],['maxH','Alto máx.'],['maxKg','Carga kg'],['tare','Tara kg'],['extra','Exceso cm']];
   $('cfgPal').innerHTML = `<thead><tr><th>Usar</th>${pf.map(f => `<th>${f[1]}</th>`).join('')}</tr></thead><tbody>${S.pallets.map(pl => `<tr><td><input type="checkbox" data-pl="${esc(pl.id)}" data-k="on" ${pl.on !== false ? 'checked' : ''} aria-label="Usar ${esc(pl.name)}"></td>${pf.map(f => `<td><input type="${f[2] || 'number'}" ${f[2] ? '' : 'inputmode="decimal"'} data-pl="${esc(pl.id)}" data-k="${f[0]}" value="${esc(pl[f[0]])}" aria-label="${f[1]} ${esc(pl.name)}"></td>`).join('')}</tr>`).join('')}</tbody>`;
-  const sf = [['rackH','Rack: alto máx. (cm)'],['rackD','Rack: fondo estándar (cm)'],['rackDMax','Rack: fondo máx. con alerta (cm)'],['rackL','Rack: largo de viga (cm)'],['rackGap','Rack: holgura (cm)'],['safeH','Modo seguro: alto máx. (cm)'],['safeKg','Modo seguro: % del peso']];
+  const sf = [['rackH','Rack: alto máx. (cm)'],['rackD','Rack: fondo estándar (cm)'],['rackDMax','Rack: fondo máx. con alerta (cm)'],['rackL','Rack: largo de viga (cm)'],['rackGap','Rack: holgura (cm)'],['rackKg','Rack sin travesaños: peso bruto máx. (kg)'],['safeH','Modo seguro: alto máx. (cm)'],['safeKg','Modo seguro: % del peso']];
   $('cfgSet').innerHTML = sf.map(([k, l]) => `<div class="fld"><label for="st-${k}">${l}</label><input id="st-${k}" data-s="${k}" inputmode="decimal" value="${esc(S.settings[k])}"></div>`).join('')
+    + `<label class="sw" style="grid-column:1/-1"><span>El rack tiene travesaños<small>con travesaños no se aplica el límite de peso sin travesaños</small></span><input type="checkbox" data-s="rackBars" ${S.settings.rackBars ? 'checked' : ''}></label>`
     + `<label class="sw" style="grid-column:1/-1"><span>Permitir exceso sobre la parihuela<small>solo en “Máxima”, siempre con alerta y dentro del rack</small></span><input type="checkbox" data-s="allowExcess" ${S.settings.allowExcess ? 'checked' : ''}></label>`
     + `<button class="btn sm danger" type="button" id="cfgReset" style="grid-column:1/-1;justify-self:start">Volver al estándar</button>`;
 }
@@ -984,8 +1558,8 @@ function renderCfg(){
 /* ================== ORQUESTACIÓN ================== */
 function renderAll(){
   R = compute();
-  renderModes(); renderPalSel(); renderResult();
-  $('infoDot').hidden = !(R.opt && R.opt.rack && R.opt.rack.status !== 'ok') && !(R.opt && R.opt.usesExcess);
+  renderModes(); renderPalSel(); renderResult(); renderEdit();
+  $('infoDot').hidden = !(R.L && R.L.verdict !== 'ok');
   if(UI.sec === 'info') renderInfo();
 }
 let rT = 0;
@@ -1000,6 +1574,7 @@ function setSec(sec){
 }
 function fillInputs(){
   document.querySelectorAll('#s-calc [data-k]').forEach(el => { el.value = P[el.dataset.k]; el.classList.remove('bad'); });
+  $('iSku').value = P.sku || ''; $('copyBox').hidden = true;
   $('iFrag').checked = P.fragile; $('stackBox').hidden = !P.fragile;
   $('iKit').checked = P.kit; $('kitBox').hidden = !P.kit; $('qtyU').textContent = P.kit ? 'juegos' : 'und';
   $('pW').setAttribute('aria-pressed', String(P.allowW)); $('pL').setAttribute('aria-pressed', String(P.allowL));
@@ -1020,26 +1595,41 @@ function wire(){
   $('s-calc').addEventListener('input', e => {
     const el = e.target, k = el.dataset.k; if(!k) return;
     P[k] = el.value.replace(',', '.').slice(0, 12); UI.ori = null;
+    if(['H','W','L'].includes(k) && UI.edit){ UI.edit = null; toast('Cambiaron las medidas: se volvió al armado calculado'); }
     if(['H','W','L'].includes(k)){ const v = num(P[k], NaN); el.classList.toggle('bad', String(P[k]).trim() !== '' && !(v >= MIN_DIM)); }
     $('err').textContent = '';
     later();
   });
   $('iFrag').addEventListener('change', e => { P.fragile = e.target.checked; $('stackBox').hidden = !P.fragile; later(0); });
   $('iKit').addEventListener('change', e => { P.kit = e.target.checked; $('kitBox').hidden = !P.kit; $('qtyU').textContent = P.kit ? 'juegos' : 'und'; if(P.kit && !P.parts.length) P.parts.push({ H:'', W:'', L:'', kg:'', q:1 }); renderKitList(); later(0); });
-  [['pW','allowW'],['pL','allowL']].forEach(([id, k]) => $(id).addEventListener('click', () => { P[k] = !P[k]; $(id).setAttribute('aria-pressed', String(P[k])); UI.ori = null; later(0); }));
+  [['pW','allowW'],['pL','allowL']].forEach(([id, k]) => $(id).addEventListener('click', () => { P[k] = !P[k]; $(id).setAttribute('aria-pressed', String(P[k])); UI.ori = null; UI.edit = null; later(0); }));
   $('kitAdd').addEventListener('click', () => { if(P.parts.length >= 8){ toast('Máximo 9 bultos por juego'); return; } P.parts.push({ H:'', W:'', L:'', kg:'', q:1 }); renderKitList(); const f = $('kitList').querySelector(`[data-ki="${P.parts.length - 1}"][data-kk="H"]`); if(f) f.focus(); });
   $('kitList').addEventListener('input', e => { const i = e.target.dataset.ki, k = e.target.dataset.kk; if(i == null || !P.parts[+i]) return; const v = num(e.target.value, NaN); P.parts[+i][k] = isFinite(v) ? v : ''; later(); });
   $('kitList').addEventListener('click', e => { const d = e.target.closest('[data-kdel]'); if(!d) return; P.parts.splice(+d.dataset.kdel, 1); renderKitList(); later(0); });
-  $('modes').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if(!b || b.dataset.mode === UI.mode) return; UI.mode = b.dataset.mode; UI.ori = null; renderAll(); });
-  $('palSel').addEventListener('change', e => { UI.pal = e.target.value; UI.ori = null; renderAll(); });
-  $('btnSample').addEventListener('click', () => { P = { ...EMPTY(), H:'22', W:'46', L:'62', kg:'6.8', qty:'480' }; UI.ori = null; fillInputs(); renderAll(); });
-  $('btnClear').addEventListener('click', () => { P = EMPTY(); UI.ori = null; fillInputs(); renderAll(); $('iH').focus(); });
+  $('modes').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if(!b || b.dataset.mode === UI.mode) return; UI.mode = b.dataset.mode; UI.ori = null; UI.edit = null; renderAll(); });
+  $('palSel').addEventListener('change', e => { UI.pal = e.target.value; UI.ori = null; UI.edit = null; renderAll(); });
+  $('btnEdit').addEventListener('click', enterEdit);
+  $('iSku').addEventListener('input', e => { P.sku = e.target.value.slice(0, 60); });
+  $('resCard').addEventListener('click', e => { if(e.target.closest('[data-copy]')) copyFicha(); });
+  $('copyClose').addEventListener('click', () => { $('copyBox').hidden = true; });
+  $('btnBack').addEventListener('click', () => exitEdit('Volviste al armado calculado'));
+  $('btnRot').addEventListener('click', rotateEdit);
+  $('editCard').addEventListener('click', e => {
+    const s = e.target.closest('[data-st]'); if(s && !s.disabled){ stepEdit(s.dataset.st, +s.dataset.d); return; }
+    const o = e.target.closest('[data-eori]'); if(o && !o.disabled) setEditOri(o.dataset.eori);
+  });
+  $('btnSample').addEventListener('click', () => { P = { ...EMPTY(), H:'22', W:'46', L:'62', kg:'6.8', qty:'480' }; UI.ori = null; UI.edit = null; fillInputs(); renderAll(); });
+  $('btnClear').addEventListener('click', () => { P = EMPTY(); UI.ori = null; UI.edit = null; fillInputs(); renderAll(); $('iH').focus(); });
   // Por qué: tocar filas
   $('s-info').addEventListener('click', e => {
     const m = e.target.closest('tr[data-mode]'), pl = e.target.closest('tr[data-pal]'), or = e.target.closest('tr[data-ori]');
-    if(m){ UI.mode = m.dataset.mode; UI.ori = null; renderAll(); return; }
-    if(pl){ UI.pal = pl.dataset.pal; UI.ori = null; renderAll(); toast(`Parihuela: ${pl.querySelector('b').textContent}`); return; }
-    if(or){ UI.ori = or.dataset.ori; renderAll(); return; }
+    if(m){ UI.mode = m.dataset.mode; UI.ori = null; UI.edit = null; renderAll(); return; }
+    if(pl){ UI.pal = pl.dataset.pal; UI.ori = null; UI.edit = null; renderAll(); toast(`Parihuela: ${pl.querySelector('b').textContent}`); return; }
+    if(or){ UI.ori = or.dataset.ori; UI.edit = null; renderAll(); return; }
+    if(e.target.closest('#repCopy')){ copyText('Reporte', reportText(), 'Reporte copiado'); return; }
+    if(e.target.closest('#repCsv')){ downloadCSV(); return; }
+    const sb = e.target.closest('[data-src]');
+    if(sb){ const li = $('src-' + sb.dataset.src); if(li){ li.scrollIntoView({ behavior:'smooth', block:'center' }); li.style.transition = 'background .3s'; li.style.background = 'var(--blue-soft)'; setTimeout(() => { li.style.background = ''; }, 1400); } return; }
     if(e.target.id === 'cfgReset'){ S.pallets = DEF_PALLETS(); S.settings = { ...DEF_SETTINGS }; evalCache.clear(); renderAll(); renderCfg(); toast('Estándar restaurado'); }
   });
   $('cCfg').addEventListener('input', e => {
@@ -1064,7 +1654,6 @@ function wire(){
 wire(); fillInputs();
 setSec(location.hash === '#porque' ? 'info' : 'calc');
 })();
-
 </script>
 </body>
 </html>
