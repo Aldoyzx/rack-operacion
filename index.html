@@ -1,7 +1,10 @@
+<!doctype html>
+<html lang="es">
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mapa de Calor Rack</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-NT8vxT/xl+5+RDPBq3pd21WgDykKxCcSGf3P+c0zj0A=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-c2TJKPWjH4jL66xeiHcCNOj4SnKhrChzWwLIr4obB4A=' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -406,6 +409,7 @@ label.btn[for="bkFile"],#bkRead{--c:var(--c-blue)}
 .map[data-layer="multi"] .cell:not(.multi),.map[data-layer="rep"] .cell:not(.rep),.map[data-layer="blk"] .cell:not(.blk),.map[data-layer="plan"] .cell:not(.plan){opacity:.13}
 .map[data-layer="blk"] .cell.blk:not(.dmg-r){outline:2px solid var(--c-red);outline-offset:-1px}
 .map[data-layer="multi"] .cell.multi{outline:2px solid var(--ink);outline-offset:-1px}
+.map[data-layer="pick"] .cell:not(.p1o):not(.p1f){opacity:.13}
 .kpi.band-low{box-shadow:inset 0 3px 0 var(--c-blue),var(--shadow)} .kpi.band-ok{box-shadow:inset 0 3px 0 var(--c-green),var(--shadow)}
 .kpi.band-near{box-shadow:inset 0 3px 0 var(--warn),var(--shadow)} .kpi.band-over{box-shadow:inset 0 3px 0 var(--c-red),var(--shadow)}
 .kpi.band-low .v{color:var(--c-blue)} .kpi.band-ok .v{color:var(--c-green)} .kpi.band-near .v{color:var(--warn)} .kpi.band-over .v{color:var(--c-red)}
@@ -510,6 +514,104 @@ html.noscroll,html.noscroll body{overflow:hidden}
 #lgBtn:hover:not(:disabled){background:#B6DB33;border-color:#B6DB33}
 .acct{background:#FFFFFF;border:1px solid #E4E6E0;border-left:4px solid #A6CE1A;border-radius:10px}
 .acct:hover{background:#F6FAE8;border-color:#C9DE7E;border-left-color:#8DB515}
+
+/* ===================================================================
+   Tema de la suite (Paletizador + Rack): menta y verde petróleo
+   Fondo menta con cuadrícula, tarjetas blancas con borde firme, acción principal petróleo.
+   Colores de estado únicos en toda la suite: verde = ok/libre, ámbar = alerta, rojo = bloqueo/lleno.
+   =================================================================== */
+:root:not([data-theme="dark"]){
+  --bg:#2BD68F; --bg-2:#ADF5C8; --grid:rgba(6,43,46,.07); --hdr:#FFFFFF;
+  --surface:#FFFFFF; --surface-2:#EEFAF3; --surface-3:#D7F2E3; --ink:#0B1F1E; --muted:#3F5754;
+  --line:#BFE3CF; --line-2:#0B1F1E; --edge:#0B1F1E;
+  --accent:#00474F; --accent-ink:#00474F; --on-accent:#FFFFFF; --mint:#2BD68F;
+  --ok:#12805C; --warn:#A35E00; --bad:#C0262D;
+  --c-blue:#1F6FEB; --c-green:#12805C; --c-orange:#C2410C; --c-red:#C0262D; --c-cyan:#0B7285; --c-violet:#6D3FD1; --c-pink:#B0215F; --c-teal:#00474F; --c-gray:#52606D; --on-solid:#FFFFFF;
+  /* ocupación: libre → lleno */
+  --h0:#1FA463; --h1:#8CC63F; --h2:#F2C230; --h3:#F2913D; --h4:#E5533D; --h5:#A61B1B;
+  --col:#52606D; --col-2:#C9D3DB; --shadow:none; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#062B2E; --bg-2:#0A3A3E; --grid:rgba(43,214,143,.07); --hdr:#0A3438;
+  --surface:#0C3A3E; --surface-2:#114A4F; --surface-3:#175A60; --ink:#E8FFF3; --muted:#A3CDBE;
+  --line:#1E5A5F; --line-2:#2BD68F; --edge:#2BD68F;
+  --accent:#2BD68F; --accent-ink:#5FF0B0; --on-accent:#062B2E; --mint:#2BD68F;
+  --ok:#5CD69A; --warn:#F0B44C; --bad:#FF6B6B;
+  --c-blue:#6AA8FF; --c-green:#5CD69A; --c-orange:#FF9A5C; --c-red:#FF6B6B; --c-cyan:#4FD1E0; --c-violet:#B394F0; --c-pink:#F27FB2; --c-teal:#2BD68F; --c-gray:#A3B4C2; --on-solid:#062B2E;
+  --h0:#2FBF71; --h1:#9BD24F; --h2:#F2C94C; --h3:#F59E4C; --h4:#EF5B45; --h5:#C62828;
+  --col:#7C8B98; --col-2:#2E4A50; --shadow:none; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#062B2E; --bg-2:#0A3A3E; --grid:rgba(43,214,143,.07); --hdr:#0A3438;
+  --surface:#0C3A3E; --surface-2:#114A4F; --surface-3:#175A60; --ink:#E8FFF3; --muted:#A3CDBE;
+  --line:#1E5A5F; --line-2:#2BD68F; --edge:#2BD68F;
+  --accent:#2BD68F; --accent-ink:#5FF0B0; --on-accent:#062B2E; --mint:#2BD68F;
+  --ok:#5CD69A; --warn:#F0B44C; --bad:#FF6B6B;
+  --c-blue:#6AA8FF; --c-green:#5CD69A; --c-orange:#FF9A5C; --c-red:#FF6B6B; --c-cyan:#4FD1E0; --c-violet:#B394F0; --c-pink:#F27FB2; --c-teal:#2BD68F; --c-gray:#A3B4C2; --on-solid:#062B2E;
+  --h0:#2FBF71; --h1:#9BD24F; --h2:#F2C94C; --h3:#F59E4C; --h4:#EF5B45; --h5:#C62828;
+  --col:#7C8B98; --col-2:#2E4A50; --shadow:none; color-scheme:dark;
+}
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:88px 88px;background-attachment:fixed;font-size:14.5px}
+h1,h2,h3{font-weight:800;letter-spacing:-.015em}
+/* Cabecera: solo acciones, blanca y a todo el ancho */
+.bar{background:var(--hdr)!important;border-bottom:0;box-shadow:0 1px 0 rgba(0,0,0,.08);margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+.bar-top{justify-content:space-between;align-items:center}
+.bar-info{font-weight:600;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:640px){.bar-info{display:none}}
+body::before{background:var(--hdr)}
+.minibar{background:var(--hdr);box-shadow:0 1px 0 rgba(0,0,0,.08);border-bottom:0}
+/* Pestañas en píldora; la activa se rellena con el color de su función */
+.tabs{background:transparent;border:0;padding:0;gap:6px;flex-wrap:wrap;width:auto}
+.tab{background:var(--surface);border:2px solid var(--edge);border-radius:999px;padding:7px 14px;font-weight:700;color:var(--ink)}
+.tab::before{opacity:1}
+.tab:hover{background:var(--surface-2)}
+.tab[aria-selected="true"]{background:var(--c);border-color:var(--c);color:var(--on-solid);box-shadow:none}
+.tab[aria-selected="true"]::before{background:var(--on-solid);box-shadow:none}
+/* Superficies */
+.card,.banner,.panel,.kpi,.drawer,.keys-pop{background:var(--surface);border:2px solid var(--edge);border-radius:10px;box-shadow:none}
+.banner{border-style:dashed}
+.banner.demo{border-color:var(--warn);border-style:solid;background:color-mix(in srgb,var(--warn) 10%,var(--surface))}
+.kpis{gap:10px}
+.kpi .k{font-weight:600;color:var(--ink);opacity:.8;text-transform:none;letter-spacing:0}
+.kpi .v{font-weight:600}
+.card-hd h2,details.card>summary h2{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.view h3{color:var(--ink)!important;opacity:.85}
+.note{background:var(--surface-2);border-left-width:4px}
+.alert,.spot,.pitem,.repi,.revi,.evi,.acct,.todo-l,.refrow{border:1.5px solid var(--line);background:var(--surface)}
+.spot:hover,.acct:hover{border-color:var(--edge)}
+.todo-l.bad{border-color:var(--c-red)}
+.toolbar,.pk div{background:var(--surface-2)}
+th{color:var(--ink);font-weight:700;border-bottom:2px solid var(--edge);text-transform:none;letter-spacing:0;font-size:12px}
+td.ln,th.ln{background:var(--surface)}
+/* Controles */
+select,input[type=number],input[type=text],input[type=search],input[type=date],input[type=email],input[type=password],textarea{background:var(--surface);border:1.5px solid var(--edge);border-radius:8px;min-height:36px}
+select:focus,input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.f label{color:var(--ink);font-weight:600;text-transform:none;letter-spacing:0;font-size:12.5px}
+.btn{border-width:2px;border-radius:8px;font-weight:700;min-height:36px}
+.btn.sm{min-height:32px}
+.seg{background:var(--surface);border:1.5px solid var(--edge)}
+.seg button[aria-pressed="true"],.btn[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.switch input:checked{background:color-mix(in srgb,var(--c-green) 30%,transparent)}
+.chip{background:var(--surface);border:1.5px solid var(--line)}
+/* Medidores y mapa */
+.meter{background:var(--surface-2);border:1.5px solid var(--line);height:20px}
+.meter span{font-weight:600;color:#0B1F1E;text-shadow:0 0 3px #fff}
+.cell{width:16px;height:16px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.mrow{grid-template-columns:52px 18px repeat(var(--n),16px)}
+.cell.sel{outline:3px solid var(--edge);outline-offset:1px}
+.cell.plan{outline:3px solid var(--c-violet)}
+.mapwrap{background:var(--surface-2);border-radius:8px;padding:8px}
+.ramp i{width:22px;height:12px}
+.legend{color:var(--ink)}
+/* Avisos y toasts */
+.toast{background:var(--accent);color:var(--on-accent);border-radius:8px;font-weight:600}
+.badge{font-weight:700}
+.status{border:1.5px solid var(--edge)}
+.who-chip{border:1.5px solid var(--edge);background:var(--surface)}
+.drawer{border-width:0 2px 0 0;border-radius:0}
+.drlink[aria-current]{background:var(--c);border-color:var(--c);color:var(--on-solid)}
+.drlink[aria-current]::before{background:var(--on-solid)}
+@media (max-width:640px){ .bar-top{justify-content:space-between} }
 </style>
 
 <section class="login" id="login" hidden>
@@ -541,10 +643,7 @@ html.noscroll,html.noscroll body{overflow:hidden}
 <div id="app" hidden>
 <header class="bar">
   <div class="bar-top">
-    <div class="brand">
-      <div class="brand-mark" aria-hidden="true"><i style="background:var(--h1)"></i><i style="background:var(--h3)"></i><i style="background:var(--h5)"></i><i style="background:var(--h2)"></i><i style="background:var(--h4)"></i><i style="background:var(--h1)"></i><i style="background:var(--h5)"></i><i style="background:var(--h2)"></i><i style="background:var(--h3)"></i></div>
-      <div><h1>Rack · Operación</h1><p id="subtitle">Dónde guardar, qué hay y qué pasó en la zona de rack</p></div>
-    </div>
+    <span class="hint bar-info" id="subtitle"></span>
     <div class="row hdr-actions">
       <button class="btn sm navbtn" id="btnMenu" type="button" aria-label="Abrir el menú" aria-controls="navDrawer" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg><span>Menú</span></button>
       <span class="status hdr-extra" id="status">Conectando…</span>
@@ -610,7 +709,7 @@ html.noscroll,html.noscroll body{overflow:hidden}
   <div class="cols">
     <div class="card">
       <div class="card-hd"><h2>Recibo</h2><span class="hint">pega la guía o lo que llega: medidas, cantidad, clase ABC y línea</span></div>
-      <textarea id="inPaste" spellcheck="false" placeholder="Nombre	SKU	Largo	Ancho	Alto	Peso kg	Este lado arriba	Cantidad	Guía	Clase	Línea&#10;Ventilador 16&quot;	VEN-16P	62	46	22	6.8	no	480	480	A	Electrohogar"></textarea>
+      <textarea id="inPaste" spellcheck="false" placeholder="Nombre	SKU	Alto	Ancho	Largo	Peso kg	Este lado arriba	Cantidad	Guía	Clase	Línea&#10;Ventilador 16&quot;	VEN-16P	22	46	62	6.8	no	480	480	A	Electrohogar"></textarea>
       <div class="row" style="margin-top:8px"><button class="btn pri" id="btnInAdd" type="button">Calcular</button><button class="btn" id="btnInSample" type="button">Ejemplo</button><button class="btn" type="button" data-go="plan">Detalle del recibo</button></div>
       <div id="inMsg"></div>
       <div id="opPlan"></div>
@@ -701,6 +800,11 @@ html.noscroll,html.noscroll body{overflow:hidden}
     <div class="card-hd"><h2>Vencimientos · FEFO / FIFO</h2><span class="hint">según fecha de vencimiento y lote del reporte</span></div>
     <div id="fefoBody"></div>
   </div>
+  <div class="card" id="incCard">
+    <div class="card-hd"><h2>Incidencias por causa</h2><div class="row"><div class="seg" id="incRange" role="group" aria-label="Periodo"></div><button class="btn sm" id="incCsv" type="button" hidden>CSV</button></div></div>
+    <div class="tbl-wrap"><table id="incTbl"></table></div>
+    <p class="hint" id="incHint" style="margin-bottom:0"></p>
+  </div>
   <div class="card">
     <div class="card-hd"><h2>Reportes operativos</h2>
       <div class="row"><div class="seg" id="repFilter" role="group" aria-label="Filtrar por estado"></div><button class="btn sm" type="button" data-report="">+ Nuevo reporte</button></div></div>
@@ -774,14 +878,17 @@ html.noscroll,html.noscroll body{overflow:hidden}
   <div class="cols">
     <div class="stack">
       <div class="card">
-        <div class="card-hd"><h2>Hueco del rack</h2><span class="hint">medidas reales en cm · aplica a todo el recibo</span></div>
+        <div class="card-hd"><h2>Hueco del rack</h2><span class="hint">medidas reales en cm · alto, ancho (fondo) y largo de viga</span></div>
         <div class="maps" style="margin-top:0">
-          <div class="f"><label for="sdL">Largo</label><input type="number" id="sdL" data-std="rack.L" min="50" max="500" step="1"></div>
-          <div class="f"><label for="sdW">Ancho</label><input type="number" id="sdW" data-std="rack.W" min="50" max="500" step="1"></div>
-          <div class="f"><label for="sdH">Alto</label><input type="number" id="sdH" data-std="rack.H" min="30" max="500" step="1"></div>
-          <div class="f"><label for="sdGap">Holgura</label><input type="number" id="sdGap" data-std="rack.gap" min="0" max="20" step="0.5"></div>
+          <div class="f"><label for="sdH">Alto máx. de carga (con parihuela)</label><input type="number" id="sdH" data-std="rack.H" min="30" max="500" step="1"></div>
+          <div class="f"><label for="sdW">Ancho / fondo estándar</label><input type="number" id="sdW" data-std="rack.W" min="50" max="500" step="1"></div>
+          <div class="f"><label for="sdWmax">Fondo máx. (con alerta)</label><input type="number" id="sdWmax" data-std="rack.Wmax" min="50" max="500" step="1"></div>
+          <div class="f"><label for="sdL">Largo de viga</label><input type="number" id="sdL" data-std="rack.L" min="50" max="500" step="1"></div>
+          <div class="f"><label for="sdGap">Holgura (cm)</label><input type="number" id="sdGap" data-std="rack.gap" min="0" max="20" step="0.5"></div>
           <div class="f"><label for="sdPal">Alto parihuela</label><input type="number" id="sdPal" data-std="rack.palH" min="0" max="40" step="0.5"></div>
-          <div class="f"><label for="sdKg">Peso máx. por parihuela al armar (kg)</label><input type="number" id="sdKg" data-std="rack.maxKg" min="50" max="5000" step="10"></div>
+          <div class="f"><label for="sdKg">Peso bruto máx. sin travesaños (kg)</label><input type="number" id="sdKg" data-std="rack.maxKg" min="50" max="5000" step="10"></div>
+          <div class="f"><label for="sdPalKg">Capacidad de la parihuela (kg)</label><input type="number" id="sdPalKg" data-std="rack.palMaxKg" min="50" max="5000" step="10"></div>
+          <div class="f" style="align-self:end"><label class="hint" style="display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:13px"><input type="checkbox" id="sdBars" data-std="rack.bars"> El rack tiene travesaños</label></div>
           <div class="f"><label for="sdTare">Tara parihuela (kg)</label><input type="number" id="sdTare" data-std="rack.tare" min="0" max="200" step="1"></div>
           <div class="f"><label for="sdLevelKg">Capacidad por nivel (kg, placa)</label><input type="number" id="sdLevelKg" data-std="rack.levelKg" min="0" max="20000" step="10" placeholder="0 = sin definir"></div>
           <div class="f"><label for="sdBayKg">Capacidad por bahía (kg, placa)</label><input type="number" id="sdBayKg" data-std="rack.bayKg" min="0" max="100000" step="50" placeholder="0 = sin definir"></div>
@@ -821,6 +928,7 @@ html.noscroll,html.noscroll body{overflow:hidden}
         <div class="f"><label for="sdHeavy">Parihuela pesada desde (kg)</label><input type="number" id="sdHeavy" data-std="slot.heavyKg" min="0" max="5000" step="10"></div>
         <div class="f"><label for="sdHeavyLv">…va hasta el nivel</label><input type="number" id="sdHeavyLv" data-std="slot.heavyMaxLevel" min="1" max="12" step="1"></div>
         <div class="f"><label for="sdMaxPos">Máx. posiciones por SKU</label><input type="number" id="sdMaxPos" data-std="slot.maxPosPerSku" min="1" max="50" step="1"></div>
+        <div class="f" style="grid-column:1/-1;align-self:end"><label class="hint" style="display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:13px"><input type="checkbox" id="sdPick1" data-std="slot.pick1"> Reservar el nivel 1 para picking (no se guarda ahí)</label></div>
         <div class="f" style="grid-column:1/-1;align-self:end"><label class="hint" style="display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:13px"><input type="checkbox" id="sdStarted" data-std="slot.preferStarted"> Completar posiciones ya empezadas antes que usar vacías</label></div>
       </div>
       <h3 style="font-size:15px;text-transform:uppercase;margin-top:14px">Jerarquía → zonas permitidas</h3>
@@ -891,6 +999,7 @@ html.noscroll,html.noscroll body{overflow:hidden}
     <div class="maps" style="margin-top:0">
       <div class="f" style="grid-column:1/-1"><label for="rpCause">Causa</label><select id="rpCause" required></select></div>
       <div class="f"><label for="rpPos">Ubicación (opcional)</label><input type="text" id="rpPos" maxlength="12" placeholder="004-D-05"></div>
+      <div class="f"><label for="rpSku">SKU (opcional)</label><input type="text" id="rpSku" maxlength="60" placeholder="440652"></div>
       <div class="f"><label>Prioridad</label><div class="seg" id="rpPrio" role="group" aria-label="Prioridad"></div></div>
       <div class="f" style="grid-column:1/-1"><label>Daño en el rack</label><div class="seg" id="rpSev" role="group" aria-label="Severidad del daño"></div><div class="hint" style="margin-top:4px">Rojo bloquea la posición hasta cerrar el reporte.</div></div>
       <div class="f" style="grid-column:1/-1"><label for="rpDesc">Qué pasó</label><textarea id="rpDesc" maxlength="400" style="min-height:80px;font-family:var(--f-body);font-size:14px" placeholder="Ej. La ubicación figura vacía en el WMS pero tiene 2 parihuelas de VEN-16P" required></textarea></div>
@@ -959,11 +1068,13 @@ const FIELDS = [
   { k:'lot',    label:'Lote',                hint:['lote','batch','lot'] },
 ];
 const DEF_LAYOUT = { aisleFrom:4, aisleTo:29, perSide:32, levels:4, numbering:'seq', blocked:[] };
-const DEF_RACK = { L:235, W:125, H:130, gap:2, palH:15, maxKg:1000, tare:25, levelKg:0, bayKg:0 };
+const DEF_RACK = { L:238, W:120, Wmax:125, H:130, gap:5, palH:15, maxKg:800, palMaxKg:1000, bars:false, tare:10, levelKg:0, bayKg:0 };   // maxKg = peso bruto máx. por parihuela en rack SIN travesaños (igual al Paletizador)
+/* Peso bruto máximo efectivo por parihuela: sin travesaños manda el límite del rack; con travesaños, la capacidad de la parihuela. */
+const rackKg = R => R.bars ? R.palMaxKg : Math.min(R.maxKg, R.palMaxKg);   // hueco: largo de viga × fondo (estándar / máx. con alerta) × alto
 const DEF_STD = {
   rack:{ ...DEF_RACK },
-  slot:{ abc:{ A:'', B:'', C:'' }, heavyKg:500, heavyMaxLevel:2, maxPosPerSku:4, preferStarted:true, lineZones:[] },
-  reportes:{ causas:['Producto mal ubicado','Ubicación ocupada sin registro en el WMS','Ubicación vacía con stock en el WMS','Diferencia de cantidad','Producto o embalaje dañado','Parihuela en mal estado','Pasillo u ubicación obstruida','Etiqueta ilegible o faltante','Equipo de manipulación con falla','Golpe al rack','Otro'] },
+  slot:{ abc:{ A:'', B:'', C:'' }, heavyKg:500, heavyMaxLevel:2, maxPosPerSku:4, preferStarted:true, pick1:true, lineZones:[] },
+  reportes:{ causas:['Producto mal ubicado','Ubicación ocupada sin registro en el WMS','Ubicación vacía con stock en el WMS','Diferencia de cantidad','Producto o embalaje dañado','Caja aplastada','Parihuela rota','Sobrepeso en la parihuela','Bulto pesado sin apoyo en picking','Parihuela en mal estado','Pasillo u ubicación obstruida','Etiqueta ilegible o faltante','Equipo de manipulación con falla','Golpe al rack','Otro'] },
   band:{ min:70, ideal:80, max:90 },
   recibo:{ tolPct:2, requireAll:true, checklist:['Parihuela en buen estado (sin tablas rotas)','Embalaje sin daño visible','Etiqueta y SKU legibles','Film stretch completo y firme','Altura de carga dentro del hueco del rack','Peso por parihuela dentro del límite por nivel'] }
 };
@@ -1036,16 +1147,26 @@ function normLog(d, id){
   return { id:String(id||d.id||''), ts:d.ts.slice(0,30), user:String(d.user||'').slice(0,40), type:d.type.slice(0,30),
     payload:(d.payload && typeof d.payload==='object') ? d.payload : {}, prev:String(d.prev||'').slice(0,64), sha256:String(d.sha256||'').slice(0,64), local:!!d.local };
 }
+const NEW_CAUSES = ['Caja aplastada','Parihuela rota','Sobrepeso en la parihuela','Bulto pesado sin apoyo en picking'];
+/* Al migrar un estándar guardado, suma las causas nuevas antes de «Otro» si no estaban. */
+function addNewCauses(list, mig){
+  if(!mig) return list;
+  const have = new Set(list.map(x => x.toLowerCase())), add = NEW_CAUSES.filter(x => !have.has(x.toLowerCase()));
+  const i = list.findIndex(x => x.toLowerCase()==='otro');
+  return i < 0 ? [...list, ...add] : [...list.slice(0,i), ...add, ...list.slice(i)];
+}
 function normStd(d){
   d = d || {}; const r = d.rack || {}, sl = d.slot || {}, rc = d.recibo || {}, abc = sl.abc || {};
+  const mig = !(d.v >= 2);   // estándar guardado antes de igualar al Paletizador: 1000 → 800 kg y tara 25 → 10 kg, causas nuevas
   const nr = (v, def, min, max) => { const n = num(v, NaN); return isFinite(n) ? Math.min(max, Math.max(min, n)) : def; };
   return {
-    rack:{ L:nr(r.L,DEF_RACK.L,50,500), W:nr(r.W,DEF_RACK.W,50,500), H:nr(r.H,DEF_RACK.H,30,500), gap:nr(r.gap,DEF_RACK.gap,0,20), palH:nr(r.palH,DEF_RACK.palH,0,40), maxKg:nr(r.maxKg,DEF_RACK.maxKg,50,5000), tare:nr(r.tare,DEF_RACK.tare,0,200), levelKg:nr(r.levelKg,0,0,20000), bayKg:nr(r.bayKg,0,0,100000) },
+    v:2,
+    rack:{ L:nr(r.L,DEF_RACK.L,50,500), W:nr(r.W,DEF_RACK.W,50,500), Wmax:Math.max(nr(r.W,DEF_RACK.W,50,500), nr(r.Wmax,DEF_RACK.Wmax,50,500)), H:nr(r.H,DEF_RACK.H,30,500), gap:nr(r.gap,DEF_RACK.gap,0,20), palH:nr(r.palH,DEF_RACK.palH,0,40), maxKg:nr(mig && r.maxKg==1000 ? 800 : r.maxKg,DEF_RACK.maxKg,50,5000), palMaxKg:nr(r.palMaxKg,DEF_RACK.palMaxKg,50,5000), bars: r.bars === true, tare:nr(mig && r.tare==25 ? 10 : r.tare,DEF_RACK.tare,0,200), levelKg:nr(r.levelKg,0,0,20000), bayKg:nr(r.bayKg,0,0,100000) },
     slot:{ abc:{ A:String(abc.A||'').slice(0,80), B:String(abc.B||'').slice(0,80), C:String(abc.C||'').slice(0,80) },
       heavyKg:nr(sl.heavyKg,500,0,5000), heavyMaxLevel:Math.round(nr(sl.heavyMaxLevel,2,1,12)), maxPosPerSku:Math.round(nr(sl.maxPosPerSku,4,1,50)),
-      preferStarted: sl.preferStarted !== false,
+      preferStarted: sl.preferStarted !== false, pick1: sl.pick1 !== false,
       lineZones: Array.isArray(sl.lineZones) ? sl.lineZones.slice(0,60).map(x=>({ line:String((x&&x.line)||'').slice(0,60), zones:String((x&&x.zones)||'').toUpperCase().slice(0,80) })) : [] },
-    reportes:{ causas: (d.reportes && Array.isArray(d.reportes.causas)) ? d.reportes.causas.map(x=>String(x||'').trim().slice(0,80)).filter(Boolean).slice(0,30) : DEF_STD.reportes.causas.slice() },
+    reportes:{ causas: (d.reportes && Array.isArray(d.reportes.causas)) ? addNewCauses(d.reportes.causas.map(x=>String(x||'').trim().slice(0,80)).filter(Boolean), mig).slice(0,30) : DEF_STD.reportes.causas.slice() },
     band:(() => { const b = d.band || {}, mn = nr(b.min,70,0,100), mx = nr(b.max,90,0,100), id = nr(b.ideal,80,0,100); return { min:mn, ideal:id, max:mx }; })(),
     recibo:{ tolPct:nr(rc.tolPct,2,0,50), requireAll: rc.requireAll !== false,
       checklist: Array.isArray(rc.checklist) ? rc.checklist.map(x=>String(x||'').trim().slice(0,120)).filter(Boolean).slice(0,20) : DEF_STD.recibo.checklist.slice() }
@@ -1064,7 +1185,7 @@ function normReport(d, owner){
   if(!d || typeof d!=='object' || typeof d.ts!=='string') return null;
   const ev = normEv(d.ev);
   return { id:String(d.id||'').slice(0,40), owner:String(owner||d.owner||'local').slice(0,40), ts:d.ts.slice(0,30), by:String(d.by||owner||'local').slice(0,40),
-    cause:String(d.cause||'Otro').slice(0,80), prio: PRIOS[d.prio] ? d.prio : 'media', sev: ['verde','ambar','rojo'].includes(d.sev) ? d.sev : '', pos: KEY_RE.test(d.pos||'') ? d.pos : '', desc:String(d.desc||'').slice(0,400), ev,
+    cause:String(d.cause||'Otro').slice(0,80), prio: PRIOS[d.prio] ? d.prio : 'media', sev: ['verde','ambar','rojo'].includes(d.sev) ? d.sev : '', pos: KEY_RE.test(d.pos||'') ? d.pos : '', sku:String(d.sku||'').trim().slice(0,60), desc:String(d.desc||'').slice(0,400), ev,
     status: REP_STATES[d.status] ? d.status : 'abierto', updTs:String(d.updTs||'').slice(0,30), updBy:String(d.updBy||'').slice(0,40), resol:String(d.resol||'').slice(0,300), hash:String(d.hash||'').slice(0,64) };
 }
 /* "004-010, 015" → {4,5,…,10,15} */
@@ -1135,12 +1256,19 @@ function aisleStats(c){
 }
 function totals(c){ const st = aisleStats(c); return { st, occ:st.reduce((s,r)=>s+r.occ,0), cap:st.reduce((s,r)=>s+r.cap,0), off:st.reduce((s,r)=>s+r.off,0) }; }
 function prevHist(date){ return S.hist.filter(h=>h.date < date).sort((a,b)=>b.date.localeCompare(a.date))[0] || null; }
+/* Nivel 1 reservado para picking (el trilateral baja ahí la parihuela): no se usa para guardar.
+   Con el nivel en el reporte se sabe si está libre; sin él, se reserva un espacio por posición. */
+function pickHold(ci){
+  if(!S.std.slot.pick1 || ci.cap < 2) return 0;
+  if(ci.mask >= 0) return ci.mask & 1 ? 0 : 1;
+  return ci.occ < ci.cap ? 1 : 0;
+}
 function freeSpots(c, zone, need, reserved){
   if(!c.snap) return [];
   const out = [];
   allKeys(c.L).forEach(k => {
     if(c.unavailable.has(k)) return;
-    const ci = cellInfo(c,k), free = ci.cap - ci.occ - ((reserved && reserved.get(k)) || 0);
+    const ci = cellInfo(c,k), free = ci.cap - ci.occ - pickHold(ci) - ((reserved && reserved.get(k)) || 0);
     if(free < need || (zone && ci.zone !== zone)) return;
     out.push({ k, free, ci });
   });
@@ -1154,6 +1282,7 @@ function normals(L, a, b){ const s = new Set([0]); for(let i=0; i*a<=L; i++) for
 function floorIn(arr, v){ let lo=0, hi=arr.length-1, r=0; while(lo<=hi){ const m=(lo+hi)>>1; if(arr[m]<=v){ r=arr[m]; lo=m+1; } else hi=m-1; } return r; }
 function layerCount(X, Y, a, b){
   if(a<=0 || b<=0 || X<Math.min(a,b) || Y<Math.min(a,b)) return 0;
+  if((X*Y)/(a*b) > 2500) return Math.max(Math.floor(X/a)*Math.floor(Y/b), Math.floor(X/b)*Math.floor(Y/a));
   const NX = normals(X,a,b), NY = normals(Y,a,b);
   const g = (x,y) => Math.max(Math.floor(x/a)*Math.floor(y/b), Math.floor(x/b)*Math.floor(y/a));
   if(NX.length*NY.length > 9000){
@@ -1177,20 +1306,25 @@ function layerCount(X, Y, a, b){
 const ORIENT = { H:'de pie', W:'acostada', L:'de punta' };
 const packCache = new Map();
 function packOnRack(p, R){
-  const sig = [p.L,p.W,p.H,p.kg,p.up,R.L,R.W,R.H,R.gap,R.palH,R.maxKg,R.tare].join('|');
+  const sig = [p.L,p.W,p.H,p.kg,p.up,R.L,R.W,R.Wmax,R.H,R.gap,R.palH,rackKg(R),R.tare].join('|');
   const hit = packCache.get(sig); if(hit) return hit;
-  const X = mm(R.L - R.gap), Y = mm(R.W - R.gap), loadH = (R.H - R.gap) - R.palH;
+  const best = packIn(p, R, R.W);
+  if(R.Wmax > R.W){ const ext = packIn(p, R, R.Wmax); if(ext.units > best.units) best.ext = { units:ext.units, depth:R.Wmax }; }
+  if(packCache.size > 500) packCache.clear();
+  packCache.set(sig, best); return best;
+}
+function packIn(p, R, depth){
+  const X = mm(R.L - R.gap), Y = mm(depth - R.gap), loadH = (R.H - R.gap) - R.palH;
   const list = [{ k:'H', a:p.L, b:p.W, h:p.H }];
   if(!p.up){ list.push({ k:'W', a:p.L, b:p.H, h:p.W }); list.push({ k:'L', a:p.W, b:p.H, h:p.L }); }
   let best = { units:0, perLayer:0, layers:0, k:'H', byWeight:false };
   for(const o of list){
     const perLayer = layerCount(X, Y, mm(o.a), mm(o.b)), layers = o.h>0 ? Math.floor((loadH + 1e-6)/o.h) : 0;
-    const byW = p.kg>0 ? Math.floor((R.maxKg - R.tare)/p.kg) : Infinity;
+    const byW = p.kg>0 ? Math.floor((rackKg(R) - R.tare)/p.kg) : Infinity;
     const units = Math.max(0, Math.min(perLayer*layers, byW));
     if(units > best.units || (units===best.units && o.k==='H' && units>0)) best = { units, perLayer, layers:perLayer ? Math.min(layers, Math.ceil(units/perLayer)) : 0, k:o.k, byWeight: byW < perLayer*layers };
   }
-  if(packCache.size > 500) packCache.clear();
-  packCache.set(sig, best); return best;
+  return best;
 }
 
 /* ================== PLAN DE INGRESO ================== */
@@ -1224,7 +1358,7 @@ function parseIncoming(text){
   const at = (r, k, pos) => map ? (map[k] >= 0 ? r[map[k]] : '') : r[pos];
   const lines = []; let skipped = 0;
   for(const r of rows.slice(start)){
-    const L = num(at(r,'L',2)), W = num(at(r,'W',3)), H = num(at(r,'H',4));
+    const H = num(at(r,'H',2)), W = num(at(r,'W',3)), L = num(at(r,'L',4));   // sin títulos: Alto, Ancho, Largo
     if(!(L>0 && W>0 && H>0)){ skipped++; continue; }
     const qty = Math.round(num(at(r,'qty',7))), exp = Math.round(num(at(r,'expected',8)));
     lines.push(normLine({ name:String(at(r,'name',0)||'').trim() || 'Producto', sku:String(at(r,'sku',1)||'').trim(), L, W, H, kg:num(at(r,'kg',5)),
@@ -1248,7 +1382,7 @@ function buildPlan(c){
   const tot = lines.reduce((s,r)=>s+r.pallets,0);
   if(!c.snap){ lines.forEach(r=>{ r.missing = r.pallets; }); return { lines, reserved, tot, placed:0, miss:tot, noData:true }; }
   const all = allKeys(c.L).filter(k => !c.unavailable.has(k)).map(k => ({ k, a:+k.slice(0,3), ci:cellInfo(c,k) }));
-  const freeOf = x => x.ci.cap - x.ci.occ - (reserved.get(x.k) || 0);
+  const freeOf = x => x.ci.cap - x.ci.occ - pickHold(x.ci) - (reserved.get(x.k) || 0);
   const clsRank = { A:0, B:1, C:2, '':3 };
   [...lines].sort((x,y)=> clsRank[x.l.cls]-clsRank[y.l.cls] || y.pallets-x.pallets).forEach(r => {
     let left = r.pallets; if(!left) return;
@@ -1266,7 +1400,7 @@ function buildPlan(c){
   const miss = lines.reduce((s,r)=>s+r.missing,0);
   return { lines, reserved, tot, placed:tot-miss, miss, noData:false };
 }
-const SAMPLE_IN = 'Nombre\tSKU\tLargo\tAncho\tAlto\tPeso kg\tEste lado arriba\tCantidad\tGuía\tClase\tLínea\nVentilador de pie 16"\tVEN-16P\t62\t46\t22\t6.8\tno\t480\t480\tA\tElectrohogar\nEstufa halógena 1200W\tEST-HAL\t42\t32\t58\t6.2\tsi\t290\t300\tC\tElectrohogar\nFrigobar 90 L\tFRB-90L\t50\t52\t85\t22\tsi\t40\t40\tB\tLínea blanca\nRefrigeradora 400 L\tREF-400\t70\t72\t176\t68\tsi\t12\t12\tB\tLínea blanca';
+const SAMPLE_IN = 'Nombre\tSKU\tAlto\tAncho\tLargo\tPeso kg\tEste lado arriba\tCantidad\tGuía\tClase\tLínea\nVentilador de pie 16"\tVEN-16P\t22\t46\t62\t6.8\tno\t480\t480\tA\tElectrohogar\nEstufa halógena 1200W\tEST-HAL\t58\t32\t42\t6.2\tsi\t290\t300\tC\tElectrohogar\nFrigobar 90 L\tFRB-90L\t85\t52\t50\t22\tsi\t40\t40\tB\tLínea blanca\nRefrigeradora 400 L\tREF-400\t176\t72\t70\t68\tsi\t12\t12\tB\tLínea blanca';
 
 /* ================== BITÁCORA CON HASH ENCADENADO ==================
    Cada entrada: { ts, user, type, payload, prev, sha256 }, con sha256 = SHA-256(JSON canónico de ts+user+type+payload+prev).
@@ -1366,7 +1500,7 @@ function saveStd(next){
    Cada persona escribe solo su documento reports/<su id>; un Editor puede cambiar el estado de cualquiera.
    Cada reporte guarda su propia huella SHA-256 (y la de la foto) para detectar cambios posteriores. */
 function allReports(){ const out = []; S.repDocs.forEach(items => out.push(...items)); out.push(...S.localReports); return out.sort((a,b)=>b.ts.localeCompare(a.ts)); }
-const repHash = r => sha256Hex(canon({ ts:r.ts, by:r.by, cause:r.cause, prio:r.prio, pos:r.pos, desc:r.desc, ev:r.ev ? r.ev.hash : '', sev:r.sev || undefined }));
+const repHash = r => sha256Hex(canon({ ts:r.ts, by:r.by, cause:r.cause, prio:r.prio, pos:r.pos, sku:r.sku || undefined, desc:r.desc, ev:r.ev ? r.ev.hash : '', sev:r.sev || undefined }));
 function canReport(){ return ME.mode==='local' || !!ME.id; }
 async function writeOwnerDoc(owner, items){
   items = items.map(x => normReport(x, owner)).filter(Boolean);
@@ -1378,7 +1512,7 @@ async function writeOwnerDoc(owner, items){
 }
 async function createReport(f){
   const owner = ME.mode==='shared' ? ME.id : 'local';
-  const r = { id:Date.now().toString(36)+uid().slice(0,4), owner, ts:new Date().toISOString(), by:ME.id || 'local', cause:f.cause, prio:f.prio, pos:f.pos, desc:f.desc, ev:f.ev, sev:f.sev || '', status:'abierto', updTs:'', updBy:'', resol:'' };
+  const r = { id:Date.now().toString(36)+uid().slice(0,4), owner, ts:new Date().toISOString(), by:ME.id || 'local', cause:f.cause, prio:f.prio, pos:f.pos, sku:(f.sku||'').slice(0,60), desc:f.desc, ev:f.ev, sev:f.sev || '', status:'abierto', updTs:'', updBy:'', resol:'' };
   r.hash = await repHash(r);
   const items = [...(owner==='local' ? S.localReports : (S.repDocs.get(owner) || [])), r];
   return writeOwnerDoc(owner, items);
@@ -1854,9 +1988,13 @@ TODO.push(() => {
    Las inspecciones viven en este dispositivo (S.ext) y entran en el respaldo. */
 const SEV = { verde:'Verde', ambar:'Ámbar', rojo:'Rojo' };
 const sevBadge = s => SEV[s] ? `<span class="sevb ${s}">Daño ${SEV[s].toLowerCase()}</span>` : '';
+const AMBER_DAYS = 28;
 function damageMap(){
   const m = new Map(), rank = { verde:1, ambar:2, rojo:3 };
-  allReports().forEach(r => { if(r.status==='cerrado' || !r.pos || !SEV[r.sev]) return; const cur = m.get(r.pos); if(!cur || rank[r.sev] > rank[cur.sev]) m.set(r.pos, r); });
+  // Daño ámbar sin reparar en 4 semanas pasa a rojo (práctica de inspección de racks, semáforo EN 15635)
+  allReports().forEach(r0 => { if(r0.status==='cerrado' || !r0.pos || !SEV[r0.sev]) return;
+    const r = r0.sev==='ambar' && Date.now() - Date.parse(r0.ts) > AMBER_DAYS*DAY_MS ? { ...r0, sev:'rojo', escalated:true } : r0;
+    const cur = m.get(r.pos); if(!cur || rank[r.sev] > rank[cur.sev]) m.set(r.pos, r); });
   return m;
 }
 function inspStatus(type){
@@ -1965,7 +2103,7 @@ TODO.push((c, plan) => {
    Niveles libres por posición (máscara de bits, solo si el reporte trae el nivel), capas del mapa,
    banda de ocupación del estándar y ocupación por cubo / peso (solo si el reporte trae altura / peso). */
 const levelNum = v => { const s = String(v||'').trim().toUpperCase(); if(/^\d{1,2}$/.test(s)) return +s; if(/^[A-L]$/.test(s)) return s.charCodeAt(0) - 64; return NaN; };
-function lowFree(ci){ if(!(ci.mask >= 0)) return NaN; for(let i=1;i<=ci.cap;i++) if(!(ci.mask & (1 << (i-1)))) return i; return NaN; }
+function lowFree(ci){ if(!(ci.mask >= 0)) return NaN; for(let i=(S.std.slot.pick1 && ci.cap > 1 ? 2 : 1);i<=ci.cap;i++) if(!(ci.mask & (1 << (i-1)))) return i; return NaN; }
 const hasMasks = c => !!(c.snap && c.snap.fields && c.snap.fields.level);
 function spotsFor(c, plan){
   const base = freeSpots(c, UI.putZone, UI.putNeed, plan.reserved);
@@ -1988,7 +2126,7 @@ function cubeStats(c){
     capH += ci.cap*hU; capKg += ci.cap*(R.levelKg || 0); if(v){ useH += v[7] || 0; useKg += v[8] || 0; } });
   return { cube: c.snap.fields.hgt && capH ? useH/capH : NaN, kg: c.snap.fields.kg && capKg ? useKg/capKg : NaN, needLevelKg: c.snap.fields.kg && !R.levelKg };
 }
-const LAYERS = { occ:'Ocupación', multi:'Varios SKU', rep:'Con reporte abierto', blk:'Bloqueadas', plan:'Plan de ingreso' };
+const LAYERS = { occ:'Ocupación', pick:'Nivel 1 · picking', multi:'Varios SKU', rep:'Con reporte abierto', blk:'Bloqueadas', plan:'Plan de ingreso' };
 TODO.push(c => {
   if(!c.snap) return [];
   const t = totals(c), r = t.cap ? t.occ/t.cap : NaN, b = bandOf(r);
@@ -2246,7 +2384,7 @@ function renderRefRecibo(plan){
   let it;
   if((it = ref('carga_viga'))){
     const heavy = plan.lines.filter(r => r.pk.units).reduce((m,r)=>Math.max(m, r.palKg), 0), both = heavy * Math.max(1, perLevel);
-    const lvKg = R.levelKg || R.maxKg, over = perLevel > 1 && both > lvKg;
+    const lvKg = R.levelKg || rackKg(R), over = perLevel > 1 && both > lvKg;
     out.push(`<div class="refrow"><span>${REFB} ${esc(it.nombre)}</span><span class="m">${esc(refValTxt(it))}</span><span class="m${over ? ' bad' : ''}">${heavy ? (over ? `${perLevel} parihuelas de ${fmt(heavy)} kg suman ${fmt(both)} kg: supera ${fmt(R.maxKg)} kg por nivel` : `Parihuela más pesada: ${fmt(heavy)} kg · máx. ${fmt(R.maxKg)} kg`) : `Estándar: ${fmt(R.maxKg)} kg por nivel`} · confirma con la placa del fabricante</span></div>`);
   }
   if((it = ref('tol_recibo'))) out.push(`<div class="refrow"><span>${REFB} ${esc(it.nombre)}</span><span class="m">${esc(refValTxt(it))}</span><span class="m">Estándar: ±${S.std.recibo.tolPct} %</span></div>`);
@@ -2275,7 +2413,7 @@ function renderChrome(c){
   document.querySelectorAll('.tab').forEach(t => t.hidden = !viewAllowed(t.dataset.view));
   $('emptyBanner').hidden = !S.loaded || !!S.snap || ME.mode==='demo';
   $('demoBanner').hidden = ME.mode!=='demo';
-  $('subtitle').textContent = c.snap ? `Reporte del ${dmy(c.snap.date)} · ${fmt(c.snap.rows)} filas` : 'Dónde guardar, qué hay y qué pasó en la zona de rack';
+  $('subtitle').textContent = c.snap ? `Reporte del WMS: ${dmy(c.snap.date)} · ${fmt(c.snap.rows)} filas` : '';
   $('markBar').hidden = !can('columns');
   $('btnExport').hidden = !(DL && S.snap);
   ['lFrom','lTo','lPer','lLev','lNum','btnLayout'].forEach(id => $(id).disabled = !can('layout'));
@@ -2355,7 +2493,7 @@ function repLine(r, compact){
   const who = r.by==='local' ? 'Este dispositivo' : (r.by===ME.id ? 'Tú' : (NAMES.get(r.by) || 'Usuario'));
   return `<div class="repi ${r.prio} ${r.status}"><div class="t"><b>${esc(r.cause)} ${sevBadge(r.sev)}</b><span class="m">${esc(PRIOS[r.prio])} · ${esc(REP_STATES[r.status])}</span></div>
     ${r.desc ? `<div style="font-size:13px">${esc(compact && r.desc.length>120 ? r.desc.slice(0,120)+'…' : r.desc)}</div>` : ''}
-    <div class="m">${r.pos ? `<button type="button" class="chip" data-k="${r.pos}">${r.pos}</button> · ` : ''}${esc(who)} · ${esc(new Date(r.ts).toLocaleString('es-PE',{ day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }))}${r.ev?' · 📷':''}</div></div>`;
+    <div class="m">${r.pos ? `<button type="button" class="chip" data-k="${r.pos}">${r.pos}</button> · ` : ''}${r.sku ? `SKU <span class="mono">${esc(r.sku)}</span> · ` : ''}${esc(who)} · ${esc(new Date(r.ts).toLocaleString('es-PE',{ day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }))}${r.ev?' · 📷':''}</div></div>`;
 }
 function renderOp(c, plan){
   renderTodo(c, plan);
@@ -2411,16 +2549,24 @@ function renderMap(c, plan){
         if(ci.skus > 1) cls.push('multi');
         if(repPos.has(k)) cls.push('rep');
         if(UI.sel===k) cls.push('sel'); if(pl) cls.push('plan');
+        if(ci.mask >= 0 && ci.known) cls.push(ci.mask & 1 ? 'p1o' : 'p1f');
         const items = (c.cont || {})[k] || [];
         if((UI.zone && ci.zone !== UI.zone) || (hSel && !items.some(x => x[hSel.i] === hSel.v))) cls.push('dim');
         const tip = items.length ? ` title="${esc(k)} · ${esc(items.map(x => `${x[0]||x[1]}${x[4]?` (${x[4]})`:''}`).slice(0,3).join(', '))}${items.length>3?'…':''}"` : ` title="${esc(k)}${ci.raw?'':' · vacía'}"`;
-        const bg = c.blocked.has(k) ? '' : ` style="background:${heat(ci.cap?ci.occ/ci.cap:0)}"`;
+        const bg = c.blocked.has(k) ? '' : UI.layer==='pick' ? (ci.mask >= 0 && ci.known ? ` style="background:${ci.mask & 1 ? 'var(--c-orange)' : 'var(--ok, #2f9e6b)'}"` : '') : ` style="background:${heat(ci.cap?ci.occ/ci.cap:0)}"`;
         return `<button type="button" class="${cls.join(' ')}" data-k="${k}"${bg}${tip} aria-label="${k}${c.blocked.has(k)?' columna':''}${ci.skus>1?`, ${ci.skus} SKU`:''}${repPos.has(k)?', con reporte abierto':''}"></button>`;
       }).join('') + '</div>';
   }));
-  const emptyNote = c.snap ? '' : '<div class="empty" style="margin-bottom:10px">Sin reporte del WMS: puedes marcar columnas; la ocupación y el contenido aparecen al cargarlo. <button class="btn sm" type="button" data-go="datos">Cargar datos</button></div>';
+  const p1 = UI.layer==='pick' ? pickStats(c) : null;
+  const pickNote = !p1 ? '' : `<div class="note" style="margin-bottom:10px">${!c.snap ? 'Carga el reporte del WMS para ver el nivel 1.' : !p1.known ? 'El reporte del WMS no trae el nivel de cada ubicación: no se puede saber si el nivel 1 está libre. Se reserva un espacio por posición.' : `<b>Nivel 1 · picking:</b> ${fmt(p1.occ)} ocupadas y <b>${fmt(p1.free)} libres</b> de ${fmt(p1.tot)} posiciones (${p1.tot ? Math.round(p1.occ/p1.tot*100) : 0} %). Naranja = ocupada · verde = libre para bajar una parihuela.${S.std.slot.pick1 ? ' El plan de ingreso no guarda en el nivel 1.' : ''}`}</div>`;
+  const emptyNote = pickNote + (c.snap ? '' : '<div class="empty" style="margin-bottom:10px">Sin reporte del WMS: puedes marcar columnas; la ocupación y el contenido aparecen al cargarlo. <button class="btn sm" type="button" data-go="datos">Cargar datos</button></div>');
   $('mapBox').innerHTML = emptyNote + `<div class="mapwrap"><div class="map${$('markMode').value!=='ver' && can('columns') ? ' marking' : ''}" id="map" data-layer="${UI.layer}">${html}</div></div>`;
   renderDetail(c, plan);
+}
+function pickStats(c){
+  let tot = 0, occ = 0, known = false;
+  if(c.snap) allKeys(c.L).forEach(k => { if(c.unavailable.has(k)) return; const ci = cellInfo(c,k); if(!(ci.mask >= 0 && ci.known)) return; known = true; tot++; if(ci.mask & 1) occ++; });
+  return { tot, occ, free: tot - occ, known };
 }
 function renderDetail(c, plan){
   const k = UI.sel, box = $('detail');
@@ -2428,7 +2574,7 @@ function renderDetail(c, plan){
   const [a, s, p] = k.split('-'), ci = cellInfo(c,k), items = (c.cont || {})[k] || [];
   const pl = UI.showPlan ? plan.lines.filter(r=>r.assign.some(x=>x[0]===k)).map(r=>`${esc(r.l.name)} ×${r.assign.find(x=>x[0]===k)[1]}`) : [];
   const reps = allReports().filter(r=>r.pos===k && r.status!=='cerrado');
-  const head = `<div class="row" style="justify-content:space-between"><span><b>${esc(k)}</b> · Pasillo ${esc(a)}, ${SIDE_TXT[s].toLowerCase()}, posición ${+p}${ci.zone?` · zona <b>${esc(ci.zone)}</b>`:''}${c.blocked.has(k)?' · <b>columna</b>':''}${c.dmg && c.dmg.get(k) ? ' · ' + sevBadge(c.dmg.get(k).sev) + (c.dmg.get(k).sev==='rojo' ? ' <b>bloqueada</b>' : '') : ''}</span><span class="row">${can('inspect') ? `<button class="btn sm" type="button" data-insp="golpe|${k}">Inspeccionar</button>` : ''}${can('report') ? `<button class="btn sm" type="button" data-report="${k}">Reportar aquí</button>` : ''}</span></div>`;
+  const head = `<div class="row" style="justify-content:space-between"><span><b>${esc(k)}</b> · Pasillo ${esc(a)}, ${SIDE_TXT[s].toLowerCase()}, posición ${+p}${ci.zone?` · zona <b>${esc(ci.zone)}</b>`:''}${c.blocked.has(k)?' · <b>columna</b>':''}${c.dmg && c.dmg.get(k) ? ' · ' + sevBadge(c.dmg.get(k).sev) + (c.dmg.get(k).escalated ? ' <span class="hint" style="color:var(--bad)">ámbar sin reparar &gt; 4 semanas</span>' : '') + (c.dmg.get(k).sev==='rojo' ? ' <b>bloqueada</b>' : '') : ''}</span><span class="row">${can('inspect') ? `<button class="btn sm" type="button" data-insp="golpe|${k}">Inspeccionar</button>` : ''}${can('report') ? `<button class="btn sm" type="button" data-report="${k}">Reportar aquí</button>` : ''}</span></div>`;
   let body = '';
   if(c.snap){
     const sum = `${ci.raw} de ${ci.cap} niveles ocupados${ci.raw>ci.cap?' <span class="badge bad">excede</span>':''}${ci.pals?` · ${ci.pals} parihuela${ci.pals>1?'s':''}`:''}${ci.skus?` · ${ci.skus} SKU${ci.skus>1?'s':''}`:''}${ci.units?` · ${fmt(ci.units)} und`:''}`;
@@ -2447,7 +2593,7 @@ function renderPlan(c, plan){
   renderRefRecibo(plan);   // REF
   const act = document.activeElement, R = S.std.rack;
   if(act !== $('rcDoc')) $('rcDoc').value = S.plan.doc; if(act !== $('rcProv')) $('rcProv').value = S.plan.prov;
-  $('stdRackInfo').textContent = `Hueco del estándar: ${R.L}×${R.W}×${R.H} cm, holgura ${R.gap}, parihuela ${R.palH} cm, máx. ${R.maxKg} kg por parihuela · capacidad por nivel ${R.levelKg ? R.levelKg+' kg' : 'sin definir'} · por bahía ${R.bayKg ? R.bayKg+' kg' : 'sin definir'}. Lo cambia un Editor en “Estándar”.`;
+  $('stdRackInfo').textContent = `Hueco del estándar: alto ${R.H} × fondo ${R.W}${R.Wmax>R.W?` (hasta ${R.Wmax} con alerta)`:''} × largo ${R.L} cm, holgura ${R.gap}, parihuela ${R.palH} cm, máx. ${R.maxKg} kg por parihuela · capacidad por nivel ${R.levelKg ? R.levelKg+' kg' : 'sin definir'} · por bahía ${R.bayKg ? R.bayKg+' kg' : 'sin definir'}. Lo cambia un Editor en “Estándar”.`;
   const chk = S.std.recibo.checklist, done = chk.filter(t => S.plan.checks[t]).length;
   $('chkState').textContent = `${done} de ${chk.length}`;
   if(!(act && $('chkList').contains(act))) $('chkList').innerHTML = chk.length ? chk.map((t,i)=>`<label class="check" style="display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:13px;cursor:pointer"><input type="checkbox" data-chk="${i}" ${S.plan.checks[t]?'checked':''} style="accent-color:var(--accent);width:17px;height:17px;margin-top:1px"> ${esc(t)}</label>`).join('') : '<div class="hint">El estándar no tiene checklist.</div>';
@@ -2458,14 +2604,14 @@ function renderPlan(c, plan){
     $('planFull').innerHTML = '<div class="empty">La ubicación aparece al agregar productos.</div>'; $('btnPlanCsv').hidden = true; $('btnConfirm').disabled = true; return;
   }
   if(!(act && $('lines').contains(act))){
-    $('lines').innerHTML = `<thead><tr><th>Producto</th><th class="n">Caja (cm)</th><th class="n">Guía</th><th class="n">Recibido</th><th>Clase</th><th>Zona</th><th class="n">Und/parih.</th><th></th></tr></thead><tbody>${
+    $('lines').innerHTML = `<thead><tr><th>Producto</th><th class="n">Caja Al×An×La</th><th class="n">Guía</th><th class="n">Recibido</th><th>Clase</th><th>Zona</th><th class="n">Und/parih.</th><th></th></tr></thead><tbody>${
       plan.lines.map(r => `<tr><td><b>${esc(r.l.name)}</b>${r.l.sku?`<br><span class="hint">${esc(r.l.sku)}</span>`:''}${r.l.line?`<br><span class="hint">${esc(r.l.line)}</span>`:''}</td>
-        <td class="n mono">${r.l.L}×${r.l.W}×${r.l.H}${r.l.up?' ↑':''}<br><span class="hint">${r.l.kg ? r.l.kg+' kg' : ''}</span></td>
+        <td class="n mono" title="Alto × Ancho × Largo">${r.l.H}×${r.l.W}×${r.l.L}${r.l.up?' ↑':''}<br><span class="hint">${r.l.kg ? r.l.kg+' kg' : ''}</span></td>
         <td><input type="number" min="0" step="1" inputmode="numeric" data-line="${esc(r.l.id)}" data-f="expected" value="${r.l.expected||''}" placeholder="—" aria-label="Cantidad en guía de ${esc(r.l.name)}"></td>
         <td><input type="number" min="1" step="1" inputmode="numeric" data-line="${esc(r.l.id)}" data-f="qty" value="${r.l.qty}" class="${r.l.qtyMissing||r.diffOut?'qmiss':''}" aria-label="Cantidad recibida de ${esc(r.l.name)}"></td>
         <td><select data-line="${esc(r.l.id)}" data-f="cls" aria-label="Clase ABC de ${esc(r.l.name)}"><option value="">—</option>${['A','B','C'].map(x=>`<option${x===r.l.cls?' selected':''}>${x}</option>`).join('')}</select></td>
         <td><select data-line="${esc(r.l.id)}" data-f="zone" aria-label="Zona para ${esc(r.l.name)}"><option value="">${r.zones && !r.l.zone ? 'Por línea' : 'Cualquiera'}</option>${zs.map(z=>`<option value="${esc(z)}"${z===r.l.zone?' selected':''}>${esc(z)}</option>`).join('')}</select></td>
-        <td class="n mono">${r.pk.units || '<span style="color:var(--bad)">no cabe</span>'}</td>
+        <td class="n mono">${r.pk.units || '<span style="color:var(--bad)">no cabe</span>'}${r.pk.ext?`<br><span class="badge warn" title="Con fondo de ${r.pk.ext.depth} cm (máximo del rack)">⚠ ${r.pk.ext.units} con fondo ${r.pk.ext.depth}</span>`:''}</td>
         <td><button class="btn sm danger" type="button" data-del="${esc(r.l.id)}" aria-label="Quitar ${esc(r.l.name)}">✕</button></td></tr>`).join('')}</tbody>`;
   }
   $('planFull').innerHTML = planSummaryHTML(c, plan, false);
@@ -2667,9 +2813,30 @@ function renderReports(c){
     const photo = r.ev ? (r.ev.assetId && /^image\//.test(r.ev.mime) ? `<img src="/_blob/${esc(r.ev.assetId)}" alt="Foto del reporte" loading="lazy">` : r.ev.thumb ? `<img src="${r.ev.thumb}" alt="Foto del reporte">` : '') + `<div class="m">📷 ${esc(r.ev.name)} · SHA-256 ${esc(r.ev.hash.slice(0,12))}… <button class="btn sm" type="button" data-vph="${esc(r.id)}" data-ro="${esc(r.owner)}">Verificar foto</button></div>` : '';
     return repLine(r, false).replace(/<\/div>$/, '') + `${r.resol ? `<div class="m">Resolución: ${esc(r.resol)}</div>` : ''}${photo}<div class="m hash">huella ${esc(r.hash.slice(0,12))}</div>${acts ? `<div class="row">${acts}</div>` : ''}</div>`;
   }).join('') : `<div class="empty">${UI.repFilter==='abierto' ? 'Sin reportes abiertos.' : 'Sin reportes en este filtro.'}</div>`;
+  renderInc(all);
   renderHier(c);
   renderRot(c); renderFefo(c);
   renderPivot(c);
+}
+/* ---------- Incidencias por causa: cuántas, abiertas, ubicación y SKU que más se repiten (para jefaturas) ---------- */
+const INC = { days:30, last:null };
+function topOf(list, key){
+  const m = new Map(); list.forEach(r => { const v = r[key]; if(v) m.set(v, (m.get(v)||0) + 1); });
+  const best = [...m.entries()].sort((a,b)=>b[1]-a[1])[0];
+  return best ? { v:best[0], n:best[1] } : null;
+}
+function renderInc(all){
+  $('incRange').innerHTML = [[7,'7 días'],[30,'30 días'],[90,'90 días'],[0,'Todo']].map(([d,l]) => `<button type="button" data-incd="${d}" aria-pressed="${INC.days===d}">${l}</button>`).join('');
+  const from = INC.days ? Date.now() - INC.days*864e5 : 0;
+  const list = all.filter(r => !from || Date.parse(r.ts) >= from);
+  const by = new Map(); list.forEach(r => { const a = by.get(r.cause) || []; a.push(r); by.set(r.cause, a); });
+  const rows = [...by.entries()].map(([cause, rs]) => ({ cause, n:rs.length, open:rs.filter(r=>r.status!=='cerrado').length, pos:topOf(rs,'pos'), sku:topOf(rs,'sku') })).sort((a,b)=>b.n-a.n || a.cause.localeCompare(b.cause,'es'));
+  INC.last = { head:['Causa','Reportes','Abiertos','Ubicación que más se repite','SKU que más se repite'], rows:rows.map(r => [r.cause, r.n, r.open, r.pos ? `${r.pos.v} (${r.pos.n})` : '', r.sku ? `${r.sku.v} (${r.sku.n})` : '']) };
+  $('incCsv').hidden = !DL || !can('export') || !rows.length;
+  const max = Math.max(1, ...rows.map(r=>r.n));
+  $('incTbl').innerHTML = rows.length ? `<thead><tr><th>Causa</th><th class="n">Reportes</th><th class="n">Abiertos</th><th>Ubicación más repetida</th><th>SKU más repetido</th></tr></thead><tbody>${rows.map(r => `<tr><td style="min-width:150px;white-space:normal">${esc(r.cause)}<div style="height:5px;width:${Math.max(4, Math.round(r.n/max*100))}%;margin-top:5px;border-radius:3px;background:var(--c-orange)"></div></td><td class="n">${fmt(r.n)}</td><td class="n">${r.open ? `<b>${fmt(r.open)}</b>` : '0'}</td><td class="mono">${r.pos ? `${esc(r.pos.v)} <span class="hint">×${r.pos.n}</span>` : '—'}</td><td class="mono">${r.sku ? `${esc(r.sku.v)} <span class="hint">×${r.sku.n}</span>` : '—'}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td class="n">${fmt(list.length)}</td><td class="n">${fmt(list.filter(r=>r.status!=='cerrado').length)}</td><td></td><td></td></tr></tfoot>`
+    : `<tbody><tr><td><div class="empty">Sin reportes en este periodo. Registra cada caja aplastada, parihuela rota o sobrepeso con «+ Nuevo reporte».</div></td></tr></tbody>`;
+  $('incHint').textContent = rows.length ? 'Agrega el SKU al reportar para saber qué productos se dañan más. Los reportes se crean en «Reportes operativos» o desde una ubicación del mapa.' : '';
 }
 /* ---------- Stock por jerarquía × zona, con desglose División → Departamento → Línea → Sublínea ----------
    Sale del contenido por ubicación; si el reporte solo trajo línea sin SKU, usa el cruce línea × zona del día. */
@@ -2814,7 +2981,7 @@ function openReport(pos){
   if(!can('report')){ toast('Tu nivel de acceso no envía reportes.'); return; }
   $('cellSheet').hidden = true;
   $('rpCause').innerHTML = S.std.reportes.causas.map(x=>`<option>${esc(x)}</option>`).join('');
-  $('rpPos').value = pos || ''; $('rpDesc').value = ''; $('rpFile').value = ''; UI.repPrio = 'media';
+  $('rpPos').value = pos || ''; $('rpSku').value = ''; $('rpDesc').value = ''; $('rpFile').value = ''; UI.repPrio = 'media';
   $('rpPrio').innerHTML = Object.entries(PRIOS).map(([k,l]) => `<button type="button" data-prio="${k}" aria-pressed="${k===UI.repPrio}">${l}</button>`).join('');
   UI.repSev = ''; $('rpSev').innerHTML = Object.entries({ '':'No aplica', ...SEV }).map(([k,l]) => `<button type="button" data-sev="${k}" aria-pressed="${k===UI.repSev}">${l}</button>`).join('');
   $('rpInfo').textContent = ME.mode==='shared' ? 'Lo verá todo el equipo en Alertas. La foto se guarda con su huella SHA-256.' : 'Se guarda en este dispositivo.';
@@ -3110,7 +3277,7 @@ function wire(){
       if(f){
         ev = await photoEvidence(f);
       }
-      if(await createReport({ cause:$('rpCause').value, prio:UI.repPrio, sev:UI.repSev, pos, desc:desc.slice(0,400), ev })){ $('repPanel').hidden = true; toast('Reporte enviado: aparece en Alertas.'); }
+      if(await createReport({ cause:$('rpCause').value, prio:UI.repPrio, sev:UI.repSev, pos, sku:$('rpSku').value.trim(), desc:desc.slice(0,400), ev })){ $('repPanel').hidden = true; toast('Reporte enviado: aparece en Alertas.'); }
     } finally { b.disabled = false; b.textContent = 'Enviar reporte'; }
   });
   $('repFilter').addEventListener('click', e => { const b = e.target.closest('[data-rf]'); if(!b) return; UI.repFilter = b.dataset.rf; renderReports(ctx()); });
@@ -3130,6 +3297,8 @@ function wire(){
   $('hvTbl').addEventListener('keydown', e => { const r = e.target.closest('[data-hvdown]'); if(r && (e.key==='Enter' || e.key===' ')){ e.preventDefault(); hvDown(r); } });
   $('hvCrumbs').addEventListener('click', e => { const b = e.target.closest('[data-hvup]'); if(!b) return; HV.path = HV.path.slice(0, +b.dataset.hvup); renderHier(ctx()); });
   $('hvCsv').addEventListener('click', () => { if(HV.last) saveCSV(`stock-jerarquia-${today()}.csv`, [HV.last.head, ...HV.last.rows]); });
+  $('incRange').addEventListener('click', e => { const b = e.target.closest('[data-incd]'); if(!b) return; INC.days = +b.dataset.incd; renderInc(allReports()); });
+  $('incCsv').addEventListener('click', () => { if(INC.last) saveCSV(`incidencias-${today()}.csv`, [INC.last.head, ...INC.last.rows]); });
   // Gráfico dinámico
   const pvRender = () => renderPivot(ctx());
   $('pvDs').addEventListener('click', e => { const b = e.target.closest('[data-pvds]'); if(!b) return; PV.ds = b.dataset.pvds; PV.pick = null; pvRender(); });
@@ -3205,7 +3374,7 @@ function wire(){
   // Lo que llega
   const addIncoming = text => {
     const r = parseIncoming(text);
-    if(!r.lines.length){ $('inMsg').innerHTML = '<div class="note bad">No encontré filas con largo, ancho y alto. Copia también la fila de títulos o usa el orden Nombre, SKU, Largo, Ancho, Alto, Peso, Este lado arriba, Cantidad.</div>'; return; }
+    if(!r.lines.length){ $('inMsg').innerHTML = '<div class="note bad">No encontré filas con largo, ancho y alto. Copia también la fila de títulos o usa el orden Nombre, SKU, Alto, Ancho, Largo, Peso, Este lado arriba, Cantidad.</div>'; return; }
     S.plan.lines = [...S.plan.lines, ...r.lines].slice(0, 300); savePlan();
     $('inPaste').value = ''; $('inMsg').innerHTML = `<div class="note ok">${r.lines.length} producto${r.lines.length>1?'s':''} agregado${r.lines.length>1?'s':''}${r.skipped?` · ${r.skipped} fila${r.skipped>1?'s':''} sin medidas, omitida${r.skipped>1?'s':''}`:''}.</div>`;
     renderAll();
@@ -3394,3 +3563,4 @@ wireNav();
 })();
 })();
 </script>
+

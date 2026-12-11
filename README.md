@@ -4,6 +4,12 @@ Herramienta personal para la zona de rack de un almacén: recibo y slotting, map
 
 Es **un solo archivo HTML**, sin servidor ni instalación.
 
+## Novedades v16
+- **Rack igual al Paletizador:** peso bruto máx. 800 kg por parihuela sin travesaños (capacidad de parihuela 1 000 kg, tara 10 kg) y casilla «El rack tiene travesaños». Los estándares guardados con 1 000 kg / 25 kg se actualizan solos.
+- **Nivel 1 para picking:** capa «Nivel 1 · picking» en el mapa (ocupado/libre) y opción para no guardar en el nivel 1 en el plan de ingreso.
+- **Incidencias con causa:** causas «Caja aplastada», «Parihuela rota», «Sobrepeso en la parihuela» y «Bulto pesado sin apoyo en picking», SKU opcional en cada reporte y tarjeta «Incidencias por causa» (7/30/90 días, abiertos, ubicación y SKU más repetidos, CSV).
+- Página completa con viewport para celular.
+
 ## Cómo usarlo
 
 1. Abre `index.html` en el navegador (escritorio o celular).
